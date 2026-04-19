@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Fermes Laitieres du Quebec - Tradition, qualite et fierte</title>
+  <meta name="description" content="Decouvrez les fermes laitieres du Quebec. Depuis 1608, nos 4 800 fermes familiales nourrissent le Quebec avec passion, savoir-faire et fierte.">
+  <meta property="og:title" content="Les Fermes Laitieres du Quebec">
+  <meta property="og:description" content="Depuis quatre siecles, nos producteurs nourrissent le Quebec avec passion et fierte.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --vert-prairie: #4A7C59;
+      --rouge-grange: #8B2500;
+      --or-recolte: #F5C542;
+      --blanc-lait: #FAFAF5;
+      --bleu-ciel: #5B9BD5;
+      --bleu-nuit: #1A2744;
+      --brun-terre: #6B4226;
+      --creme: #F5F0E1;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--brun-terre);
+      background: var(--blanc-lait);
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; }
+    h1 { font-size: 56px; line-height: 1.15; }
+    h2 { font-size: 36px; color: var(--rouge-grange); margin-bottom: 1rem; }
+    h3 { font-size: 28px; }
+    .handwritten { font-family: 'Caveat', cursive; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-intro { max-width: 800px; margin: 0 auto 3rem; text-align: center; font-size: 18px; color: var(--brun-terre); opacity: 0.85; }
+    a { color: var(--vert-prairie); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 80px;
+      background: transparent; transition: all 300ms ease;
+    }
+    nav.nav-scrolled {
+      background: rgba(250,250,245,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+      color: #fff; text-decoration: none; transition: color 300ms ease;
+    }
+    nav.nav-scrolled .nav-logo { color: var(--brun-terre); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: #fff; text-decoration: none; font-size: 15px; font-weight: 500;
+      padding-bottom: 4px; border-bottom: 2px solid transparent;
+      transition: all 300ms ease;
+    }
+    nav.nav-scrolled .nav-links a { color: var(--brun-terre); }
+    .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--or-recolte); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 5px; z-index: 1001;
+    }
+    .hamburger span {
+      display: block; width: 25px; height: 3px; background: #fff;
+      border-radius: 2px; transition: all 300ms ease;
+    }
+    nav.nav-scrolled .hamburger span { background: var(--brun-terre); }
+    body.nav-open .hamburger span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    body.nav-open .hamburger span:nth-child(2) { opacity: 0; }
+    body.nav-open .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+    body.nav-open .hamburger span { background: #fff; }
+
+    /* SECTIONS */
+    section { padding: 100px 0; position: relative; }
+    section:nth-child(odd) { background: var(--blanc-lait); }
+    section:nth-child(even) { background: var(--creme); }
+    .wave-separator {
+      position: absolute; bottom: -1px; left: 0; width: 100%; z-index: 2;
+      line-height: 0;
+    }
+    .wave-separator svg { display: block; width: 100%; height: auto; }
+
+    /* HERO */
+    #hero {
+      height: 100vh; min-height: 600px; display: flex; align-items: center;
+      justify-content: center; text-align: center; overflow: hidden;
+      position: relative; background: var(--vert-prairie);
+    }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-bg svg { width: 100%; height: 100%; object-fit: cover; }
+    .hero-content { position: relative; z-index: 10; max-width: 800px; padding: 0 2rem; }
+    .hero-content h1 { color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,0.3); margin-bottom: 1rem; }
+    .hero-content .subtitle {
+      font-family: 'Caveat', cursive; font-size: 24px; color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+    }
+    .cta-btn {
+      display: inline-block; background: var(--or-recolte); color: var(--brun-terre);
+      padding: 16px 44px; border-radius: 50px; font-weight: 600; font-size: 18px;
+      text-decoration: none; transition: all 300ms ease;
+      box-shadow: 0 4px 20px rgba(245,197,66,0.4);
+    }
+    .cta-btn:hover { transform: scale(1.05); box-shadow: 0 6px 30px rgba(245,197,66,0.5); text-decoration: none; }
+
+    /* HISTOIRE */
+    .timeline-container { max-width: 900px; margin: 3rem auto 0; }
+    .timeline-svg-wrapper { width: 100%; overflow-x: auto; margin-bottom: 2rem; }
+    .timeline-svg-wrapper svg { min-width: 800px; }
+    .histoire-text { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+    .histoire-block h3 { font-size: 22px; color: var(--vert-prairie); margin-bottom: 0.5rem; }
+    .histoire-block p { font-size: 15px; line-height: 1.7; }
+
+    /* VACHES */
+    .cow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+    .cow-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+    .cow-card:hover { transform: translateY(-6px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .cow-card-svg { display: flex; justify-content: center; padding: 1.5rem; background: #E8F5E9; }
+    .cow-card-svg svg { width: 200px; height: 260px; }
+    .cow-card-body { padding: 1.5rem; }
+    .cow-card-body h3 { font-size: 22px; margin-bottom: 0.25rem; }
+    .cow-slogan { font-family: 'Caveat', cursive; font-size: 20px; color: var(--vert-prairie); margin-bottom: 0.75rem; }
+    .cow-stats { display: flex; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .cow-stat {
+      background: var(--creme); padding: 4px 12px; border-radius: 20px;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+
+    /* PRODUCTION */
+    .production-svg-wrapper { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+    .production-svg-wrapper svg { min-width: 900px; max-width: 1400px; width: 100%; }
+    .production-steps { display: flex; justify-content: space-between; max-width: 1200px; margin: 2rem auto 0; gap: 1rem; }
+    .production-step { flex: 1; text-align: center; padding: 0 0.5rem; }
+    .production-step h4 { font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 0.25rem; color: var(--vert-prairie); }
+    .production-step p { font-size: 14px; line-height: 1.5; }
+
+    /* CHIFFRES */
+    .stats-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+    .stat-block { flex: 1 1 200px; max-width: 220px; text-align: center; padding: 2rem 1rem; }
+    .stat-number {
+      font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700;
+      color: var(--vert-prairie); line-height: 1.1; margin-bottom: 0.25rem;
+    }
+    .stat-label { font-weight: 600; font-size: 16px; margin-bottom: 0.25rem; }
+    .stat-desc { font-size: 14px; opacity: 0.75; }
+
+    /* TERROIR */
+    .map-layout { display: flex; gap: 3rem; align-items: flex-start; max-width: 1100px; margin: 0 auto; }
+    .map-svg-container { flex: 1; min-width: 350px; }
+    .map-svg-container svg { width: 100%; height: auto; }
+    .regions-list { flex: 1; }
+    .region-info { padding: 1rem 0; border-bottom: 1px solid rgba(107,66,38,0.1); }
+    .region-info h4 { font-family: 'Playfair Display', serif; color: var(--vert-prairie); margin-bottom: 0.25rem; }
+    .region-info .farm-count { font-weight: 600; color: var(--or-recolte); font-size: 14px; }
+    .tooltip {
+      position: absolute; background: var(--bleu-nuit); color: #fff;
+      padding: 12px 16px; border-radius: 8px; font-size: 14px;
+      z-index: 100; pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: none; max-width: 250px;
+    }
+    .tooltip-title { font-weight: 700; margin-bottom: 4px; }
+    .tooltip-farms { color: var(--or-recolte); margin-bottom: 2px; }
+    .tooltip-specialty { font-size: 13px; opacity: 0.85; }
+
+    /* TEMOIGNAGES */
+    .testimonial-grid { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .testimonial-card {
+      flex: 0 1 350px; background: #fff; border-radius: 16px; padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); text-align: center;
+    }
+    .testimonial-portrait { width: 100px; height: 100px; margin: 0 auto 1rem; }
+    .testimonial-portrait svg { width: 100%; height: 100%; }
+    .testimonial-quote {
+      font-family: 'Caveat', cursive; font-size: 20px; line-height: 1.5;
+      color: var(--brun-terre); margin-bottom: 1.5rem; font-style: italic;
+    }
+    .testimonial-quote::before { content: "\201C"; font-size: 40px; color: var(--or-recolte); display: block; line-height: 0.5; margin-bottom: 0.5rem; }
+    .testimonial-name { font-weight: 700; font-size: 16px; }
+    .testimonial-detail { font-size: 14px; opacity: 0.7; }
+
+    /* FOOTER */
+    #footer {
+      background: var(--bleu-nuit); color: #fff; padding: 80px 0 40px; text-align: center;
+    }
+    #footer h2 { color: #fff; }
+    .footer-bottle { width: 80px; margin: 0 auto 2rem; }
+    .footer-bottle svg { width: 100%; height: auto; }
+    .footer-accroche { font-family: 'Caveat', cursive; font-size: 28px; margin-bottom: 0.5rem; color: var(--or-recolte); }
+    .footer-cta { font-size: 18px; margin-bottom: 2rem; opacity: 0.9; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .footer-links a { color: var(--or-recolte); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-copy { font-size: 13px; opacity: 0.5; margin-top: 2rem; }
+
+    /* REVEAL ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 600ms ease, transform 600ms ease; }
+    .revealed { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* RESPONSIVE 1024 */
+    @media (max-width: 1024px) {
+      h1 { font-size: 42px; }
+      h2 { font-size: 30px; }
+      section { padding: 70px 0; }
+      .map-layout { flex-direction: column; align-items: center; }
+    }
+
+    /* RESPONSIVE 768 */
+    @media (max-width: 768px) {
+      h1 { font-size: 32px; }
+      h2 { font-size: 26px; }
+      h3 { font-size: 22px; }
+      section { padding: 50px 0; }
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed; inset: 0; background: rgba(26,39,68,0.97);
+        flex-direction: column; align-items: center; justify-content: center;
+        gap: 2rem; display: none;
+      }
+      body.nav-open .nav-links { display: flex; }
+      .nav-links a { color: #fff !important; font-size: 24px; }
+      body.nav-open { overflow: hidden; }
+      .cow-grid { grid-template-columns: 1fr; max-width: 450px; }
+      .stat-block { flex-basis: 100%; max-width: 100%; }
+      .stat-number { font-size: 40px; }
+      .histoire-text { grid-template-columns: 1fr; }
+      .testimonial-grid { flex-direction: column; align-items: center; }
+      .testimonial-card { flex: 0 1 100%; }
+      .production-steps { flex-direction: column; }
+      .hero-content .subtitle { font-size: 20px; }
+      .map-svg-container { min-width: unset; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#hero" class="nav-logo">Fermes Laitieres QC</a>
+    <ul class="nav-links">
+      <li><a href="#histoire">Histoire</a></li>
+      <li><a href="#vaches">Nos vaches</a></li>
+      <li><a href="#production">Production</a></li>
+      <li><a href="#chiffres">Chiffres</a></li>
+      <li><a href="#terroir">Terroir</a></li>
+      <li><a href="#temoignages">Temoignages</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paysage panoramique d'une ferme laitiere quebecoise au lever du soleil">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFB5B5"/>
+            <stop offset="40%" stop-color="#5B9BD5"/>
+            <stop offset="100%" stop-color="#d4e8f7"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="70%" cy="20%" r="15%">
+            <stop offset="0%" stop-color="#F5C542" stop-opacity="1"/>
+            <stop offset="50%" stop-color="#F5C542" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#F5C542" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g data-layer="sky" data-speed="0.1">
+          <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+          <circle cx="1344" cy="180" r="200" fill="url(#sunGlow)"/>
+          <circle cx="1344" cy="180" r="50" fill="#F5C542" opacity="0.9"/>
+          <ellipse cx="400" cy="200" rx="120" ry="35" fill="#fff" opacity="0.6"/>
+          <ellipse cx="450" cy="190" rx="80" ry="28" fill="#fff" opacity="0.7"/>
+          <ellipse cx="900" cy="160" rx="100" ry="30" fill="#fff" opacity="0.5"/>
+          <ellipse cx="1500" cy="280" rx="90" ry="25" fill="#fff" opacity="0.55"/>
+        </g>
+        <g data-layer="hills-back" data-speed="0.3">
+          <path d="M0,550 C200,420 400,480 600,430 C800,380 1000,460 1200,410 C1400,360 1600,440 1920,400 L1920,650 L0,650 Z" fill="#2D5A3D"/>
+          <path d="M0,600 C300,500 500,560 800,490 C1100,420 1300,530 1920,460 L1920,700 L0,700 Z" fill="#356B47"/>
+          <polygon points="350,480 365,430 380,480" fill="#1E4D2E" opacity="0.7"/>
+          <polygon points="370,485 385,440 400,485" fill="#245534" opacity="0.6"/>
+          <polygon points="800,440 815,390 830,440" fill="#1E4D2E" opacity="0.7"/>
+          <polygon points="820,445 835,400 850,445" fill="#245534" opacity="0.6"/>
+          <polygon points="1250,395 1265,348 1280,395" fill="#1E4D2E" opacity="0.7"/>
+          <polygon points="1270,400 1285,358 1300,400" fill="#245534" opacity="0.6"/>
+          <polygon points="1290,405 1305,365 1320,405" fill="#1E4D2E" opacity="0.5"/>
+        </g>
+        <g data-layer="hills-front" data-speed="0.5">
+          <path d="M0,680 C150,620 350,670 550,640 C750,610 950,680 1150,650 C1350,620 1550,660 1920,630 L1920,780 L0,780 Z" fill="#4A7C59"/>
+          <rect x="1500" y="560" width="30" height="120" rx="5" fill="#C0C0C0" opacity="0.6"/>
+          <ellipse cx="1515" cy="555" rx="22" ry="10" fill="#A8A8A8" opacity="0.6"/>
+          <g opacity="0.5">
+            <line x1="200" y1="680" x2="200" y2="660" stroke="#6B4226" stroke-width="3"/>
+            <line x1="280" y1="670" x2="280" y2="650" stroke="#6B4226" stroke-width="3"/>
+            <line x1="360" y1="665" x2="360" y2="645" stroke="#6B4226" stroke-width="3"/>
+            <line x1="200" y1="665" x2="360" y2="650" stroke="#6B4226" stroke-width="1.5"/>
+          </g>
+        </g>
+        <g data-layer="buildings" data-speed="0.7">
+          <rect x="650" y="620" width="200" height="150" fill="#8B2500" rx="2"/>
+          <polygon points="630,620 750,540 870,620" fill="#707070"/>
+          <rect x="710" y="700" width="40" height="70" fill="#FAFAF5" rx="1"/>
+          <rect x="760" y="700" width="40" height="70" fill="#F5F0E1" rx="1"/>
+          <rect x="720" y="570" width="20" height="20" fill="#FAFAF5" opacity="0.8"/>
+          <line x1="730" y1="570" x2="730" y2="590" stroke="#8B2500" stroke-width="1.5"/>
+          <line x1="720" y1="580" x2="740" y2="580" stroke="#8B2500" stroke-width="1.5"/>
+          <line x1="750" y1="540" x2="750" y2="520" stroke="#6B4226" stroke-width="2"/>
+          <polygon points="745,520 750,505 755,520 760,520 752,512 755,525 750,518 745,525 748,512 740,520" fill="#6B4226"/>
+          <rect x="880" y="680" width="100" height="90" fill="#FAFAF5" rx="2"/>
+          <polygon points="870,680 930,650 990,680" fill="#A0A0A0"/>
+          <rect x="910" y="720" width="25" height="50" fill="#D4E8F7" rx="1"/>
+        </g>
+        <g data-layer="foreground" data-speed="1.0">
+          <path d="M0,780 C300,760 600,790 960,770 C1300,750 1600,780 1920,760 L1920,1080 L0,1080 Z" fill="#6B9E4B"/>
+          <g opacity="0.3">
+            <line x1="100" y1="850" x2="105" y2="835" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="200" y1="840" x2="205" y2="825" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="350" y1="855" x2="355" y2="840" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="500" y1="845" x2="505" y2="830" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="700" y1="835" x2="705" y2="820" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="900" y1="850" x2="905" y2="835" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1100" y1="840" x2="1105" y2="825" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1300" y1="830" x2="1305" y2="815" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1500" y1="845" x2="1505" y2="830" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1700" y1="835" x2="1705" y2="820" stroke="#4A7C39" stroke-width="1"/>
+          </g>
+          <!-- Vache 1 broutant -->
+          <g transform="translate(300, 810)">
+            <ellipse cx="0" cy="0" rx="45" ry="25" fill="#fff"/>
+            <circle cx="-40" cy="-10" r="14" fill="#fff"/>
+            <ellipse cx="-50" cy="0" rx="8" ry="5" fill="#FFD1DC"/>
+            <rect x="-25" y="20" width="8" height="25" rx="3" fill="#fff"/>
+            <rect x="-5" y="20" width="8" height="25" rx="3" fill="#fff"/>
+            <rect x="15" y="20" width="8" height="25" rx="3" fill="#fff"/>
+            <rect x="30" y="20" width="8" height="25" rx="3" fill="#fff"/>
+            <ellipse cx="10" cy="5" rx="20" ry="12" fill="#1A1A1A"/>
+            <ellipse cx="-30" cy="-5" rx="10" ry="8" fill="#1A1A1A"/>
+            <circle cx="-45" cy="-14" r="2" fill="#1A1A1A"/>
+          </g>
+          <!-- Vache 2 debout -->
+          <g transform="translate(550, 800)">
+            <ellipse cx="0" cy="0" rx="40" ry="22" fill="#fff"/>
+            <circle cx="-35" cy="-15" r="12" fill="#fff"/>
+            <ellipse cx="-43" cy="-8" rx="6" ry="4" fill="#FFD1DC"/>
+            <rect x="-20" y="18" width="7" height="28" rx="3" fill="#fff"/>
+            <rect x="-5" y="18" width="7" height="28" rx="3" fill="#fff"/>
+            <rect x="12" y="18" width="7" height="28" rx="3" fill="#fff"/>
+            <rect x="25" y="18" width="7" height="28" rx="3" fill="#fff"/>
+            <ellipse cx="5" cy="3" rx="18" ry="10" fill="#1A1A1A"/>
+            <circle cx="-40" cy="-18" r="2" fill="#1A1A1A"/>
+            <path d="M38,0 Q50,-5 45,8" stroke="#fff" stroke-width="2" fill="none"/>
+          </g>
+          <!-- Vache 3 couchee -->
+          <g transform="translate(1000, 830)">
+            <ellipse cx="0" cy="0" rx="45" ry="18" fill="#fff"/>
+            <circle cx="-38" cy="-12" r="13" fill="#fff"/>
+            <ellipse cx="-47" cy="-5" rx="7" ry="4" fill="#FFD1DC"/>
+            <ellipse cx="15" cy="5" rx="22" ry="10" fill="#1A1A1A"/>
+            <ellipse cx="-25" cy="-3" rx="8" ry="6" fill="#1A1A1A"/>
+            <circle cx="-42" cy="-16" r="2" fill="#1A1A1A"/>
+          </g>
+          <!-- Vache 4 debout loin -->
+          <g transform="translate(1400, 790) scale(0.7)">
+            <ellipse cx="0" cy="0" rx="40" ry="22" fill="#fff"/>
+            <circle cx="-35" cy="-15" r="12" fill="#fff"/>
+            <rect x="-18" y="18" width="7" height="25" rx="3" fill="#fff"/>
+            <rect x="-3" y="18" width="7" height="25" rx="3" fill="#fff"/>
+            <rect x="12" y="18" width="7" height="25" rx="3" fill="#fff"/>
+            <rect x="25" y="18" width="7" height="25" rx="3" fill="#fff"/>
+            <ellipse cx="8" cy="2" rx="15" ry="9" fill="#1A1A1A"/>
+            <circle cx="-40" cy="-18" r="2" fill="#1A1A1A"/>
+          </g>
+          <!-- Cloture premier plan -->
+          <g>
+            <rect x="50" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
+            <rect x="250" y="895" width="8" height="65" rx="2" fill="#6B4226"/>
+            <rect x="450" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
+            <rect x="650" y="898" width="8" height="62" rx="2" fill="#6B4226"/>
+            <rect x="850" y="895" width="8" height="65" rx="2" fill="#6B4226"/>
+            <rect x="1050" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
+            <rect x="1250" y="897" width="8" height="63" rx="2" fill="#6B4226"/>
+            <rect x="1450" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
+            <rect x="1650" y="895" width="8" height="65" rx="2" fill="#6B4226"/>
+            <rect x="1850" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
+            <line x1="50" y1="915" x2="1870" y2="910" stroke="#6B4226" stroke-width="4"/>
+            <line x1="50" y1="935" x2="1870" y2="930" stroke="#6B4226" stroke-width="4"/>
+          </g>
+          <!-- Fleurs -->
+          <circle cx="150" cy="870" r="3" fill="#F5C542"/>
+          <circle cx="420" cy="865" r="3" fill="#E8A0BF"/>
+          <circle cx="680" cy="860" r="2.5" fill="#fff"/>
+          <circle cx="780" cy="875" r="3" fill="#F5C542"/>
+          <circle cx="1150" cy="855" r="3" fill="#E8A0BF"/>
+          <circle cx="1350" cy="870" r="2.5" fill="#F5C542"/>
+          <circle cx="1600" cy="860" r="3" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <h1>Les Fermes Laitieres<br>du Quebec</h1>
+      <p class="subtitle">Depuis quatre siecles, nos productrices et producteurs nourrissent le Quebec avec passion, savoir-faire et une fierte qui se transmet de generation en generation.</p>
+      <a href="#histoire" class="cta-btn">Decouvrir nos fermes</a>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,80 C480,20 960,100 1920,40 L1920,100 L0,100 Z" fill="var(--creme)"/></svg>
+    </div>
+  </section>
+
+  <!-- HISTOIRE -->
+  <section id="histoire">
+    <div class="container">
+      <h2 class="reveal" style="text-align:center;">Notre histoire, notre fierte</h2>
+      <p class="section-intro reveal">Du premier troupeau de la Nouvelle-France aux robots de traite d'aujourd'hui, l'industrie laitiere du Quebec s'est batie sur la resilience et l'amour de la terre.</p>
+
+      <div class="timeline-container reveal">
+        <div class="timeline-svg-wrapper">
+          <svg viewBox="0 0 1200 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frise chronologique de l'industrie laitiere du Quebec">
+            <line x1="80" y1="125" x2="1120" y2="125" stroke="#4A7C59" stroke-width="2"/>
+            <g class="timeline-node">
+              <circle cx="180" cy="125" r="30" fill="#F5C542" stroke="#4A7C59" stroke-width="3"/>
+              <g transform="translate(160,105)">
+                <line x1="10" y1="25" x2="30" y2="25" stroke="#6B4226" stroke-width="2"/>
+                <polygon points="10,25 20,10 25,25" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+                <circle cx="28" cy="25" r="4" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+              </g>
+              <text x="180" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#6B4226">Premiers bovins</text>
+              <text x="180" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#8B2500">1608</text>
+            </g>
+            <g class="timeline-node">
+              <circle cx="456" cy="125" r="30" fill="#F5C542" stroke="#4A7C59" stroke-width="3"/>
+              <g transform="translate(441,108)">
+                <rect x="5" y="5" width="20" height="28" rx="3" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+                <path d="M10,5 Q15,-3 20,5" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+              </g>
+              <text x="456" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#6B4226">Cooperatives</text>
+              <text x="456" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#8B2500">1920</text>
+            </g>
+            <g class="timeline-node">
+              <circle cx="744" cy="125" r="30" fill="#F5C542" stroke="#4A7C59" stroke-width="3"/>
+              <g transform="translate(729,108)">
+                <polygon points="15,5 5,25 25,25" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+                <line x1="5" y1="12" x2="0" y2="8" stroke="#6B4226" stroke-width="1.5"/>
+                <line x1="25" y1="12" x2="30" y2="8" stroke="#6B4226" stroke-width="1.5"/>
+                <circle cx="0" cy="6" r="3" fill="none" stroke="#6B4226" stroke-width="1"/>
+                <circle cx="30" cy="6" r="3" fill="none" stroke="#6B4226" stroke-width="1"/>
+              </g>
+              <text x="744" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#6B4226">Gestion de l'offre</text>
+              <text x="744" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#8B2500">1970</text>
+            </g>
+            <g class="timeline-node">
+              <circle cx="1020" cy="125" r="30" fill="#F5C542" stroke="#4A7C59" stroke-width="3"/>
+              <g transform="translate(1005,108)">
+                <rect x="12" y="20" width="6" height="14" rx="1" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+                <line x1="15" y1="20" x2="15" y2="12" stroke="#6B4226" stroke-width="2"/>
+                <line x1="15" y1="12" x2="25" y2="8" stroke="#6B4226" stroke-width="2"/>
+                <circle cx="25" cy="8" r="4" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+              </g>
+              <text x="1020" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#6B4226">Robotisation</text>
+              <text x="1020" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#8B2500">2020</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="histoire-text">
+        <div class="histoire-block reveal">
+          <h3>Les origines</h3>
+          <p>En 1608, les premiers bovins traversent l'Atlantique avec les colons de la Nouvelle-France. Face aux hivers implacables, ces betes europeennes s'adaptent et donnent naissance a la race Canadienne, premiere race bovine d'Amerique du Nord. Pendant trois siecles, chaque ferme familiale produit son propre lait, son beurre et son fromage, assurant l'autosuffisance des communautes rurales du Quebec.</p>
+        </div>
+        <div class="histoire-block reveal" style="transition-delay: 200ms;">
+          <h3>L'essor cooperatif</h3>
+          <p>Au debut du XXe siecle, les producteurs comprennent que l'union fait la force. Les cooperatives laitieres naissent dans les villages, dont la Societe cooperative agricole du canton de Granby en 1938, future Agropur. La mecanisation transforme le quotidien : les trayeuses mecaniques remplacent les mains, la pasteurisation garantit la salubrite, et les beurreries de village deviennent le coeur economique des communautes.</p>
+        </div>
+        <div class="histoire-block reveal" style="transition-delay: 400ms;">
+          <h3>La gestion de l'offre</h3>
+          <p>En 1970, le Quebec adopte le systeme de gestion de l'offre, un modele unique au monde. Les quotas laitiers stabilisent les revenus des producteurs et eliminent les cycles ruineux de surproduction. Ce systeme, envie par de nombreux pays, garantit un prix equitable tout en maintenant des standards de qualite parmi les plus eleves au monde. Le producteur peut enfin planifier et investir en toute confiance.</p>
+        </div>
+        <div class="histoire-block reveal" style="transition-delay: 600ms;">
+          <h3>L'ere moderne</h3>
+          <p>Aujourd'hui, plus de 40 % des fermes quebecoises utilisent des robots de traite, placant le Quebec parmi les leaders mondiaux de la robotisation laitiere. Le bien-etre animal est devenu une priorite, avec des normes parmi les plus strictes. L'agriculture durable guide les pratiques : rotation des cultures, reduction de l'empreinte carbone. Et surtout, la releve est la - de jeunes productrices et producteurs qui reprennent les fermes familiales avec fierte.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,60 C320,20 640,80 960,40 C1280,0 1600,60 1920,30 L1920,100 L0,100 Z" fill="var(--blanc-lait)"/></svg>
+    </div>
+  </section>
+
+  <!-- NOS VACHES -->
+  <section id="vaches">
+    <div class="container">
+      <h2 class="reveal" style="text-align:center;">Nos vaches, notre fierte</h2>
+      <p class="section-intro reveal">Quatre races bovines d'exception font la richesse genetique de nos fermes et la qualite reconnue du lait quebecois.</p>
+
+      <div class="cow-grid">
+        <!-- HOLSTEIN -->
+        <div class="cow-card reveal">
+          <div class="cow-card-svg">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="200" r="145" fill="#E8F5E9"/>
+              <g transform="translate(50,80)">
+                <ellipse cx="110" cy="160" rx="65" ry="40" fill="#fff"/>
+                <ellipse cx="85" cy="165" rx="30" ry="18" fill="#1A1A1A"/>
+                <ellipse cx="140" cy="155" rx="25" ry="15" fill="#1A1A1A"/>
+                <circle cx="45" cy="130" r="22" fill="#fff"/>
+                <ellipse cx="30" cy="140" rx="10" ry="6" fill="#FFD1DC"/>
+                <circle cx="40" cy="123" r="5" fill="#1A1A1A"/>
+                <circle cx="41" cy="122" r="2" fill="#fff"/>
+                <path d="M28,112 Q20,100 25,108" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                <path d="M58,110 Q65,98 62,108" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                <rect x="70" y="195" width="12" height="40" rx="4" fill="#fff"/>
+                <rect x="95" y="195" width="12" height="40" rx="4" fill="#fff"/>
+                <rect x="125" y="195" width="12" height="40" rx="4" fill="#1A1A1A"/>
+                <rect x="148" y="195" width="12" height="40" rx="4" fill="#fff"/>
+                <ellipse cx="115" cy="200" rx="14" ry="8" fill="#FFD1DC"/>
+                <path d="M175,158 Q195,150 188,168" stroke="#fff" stroke-width="3" fill="none"/>
+              </g>
+              <g transform="translate(50, 320)">
+                <line x1="20" y1="0" x2="25" y2="-15" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="80" y1="5" x2="85" y2="-10" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="140" y1="0" x2="145" y2="-12" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="180" y1="3" x2="183" y2="-10" stroke="#4A7C59" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cow-card-body">
+            <h3>Holstein</h3>
+            <p class="cow-slogan">La championne du rendement laitier</p>
+            <div class="cow-stats">
+              <span class="cow-stat">10 000 L/an</span>
+              <span class="cow-stat">82% du cheptel</span>
+              <span class="cow-stat">Pays-Bas</span>
+            </div>
+            <p>Reconnaissable entre toutes avec sa robe noire et blanche, la Holstein domine le paysage laitier quebecois. Sa robustesse et son rendement exceptionnel en font la partenaire ideale de nos producteurs depuis plus d'un siecle.</p>
+          </div>
+        </div>
+
+        <!-- AYRSHIRE -->
+        <div class="cow-card reveal" style="transition-delay: 200ms;">
+          <div class="cow-card-svg">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="200" r="145" fill="#E8F5E9"/>
+              <g transform="translate(50,85)">
+                <ellipse cx="110" cy="155" rx="60" ry="38" fill="#fff"/>
+                <ellipse cx="80" cy="158" rx="25" ry="16" fill="#A0522D"/>
+                <ellipse cx="135" cy="150" rx="20" ry="14" fill="#A0522D"/>
+                <circle cx="48" cy="125" r="20" fill="#fff"/>
+                <ellipse cx="35" cy="134" rx="9" ry="5" fill="#FFB6C1"/>
+                <circle cx="43" cy="118" r="4.5" fill="#A0522D"/>
+                <circle cx="44" cy="117" r="1.8" fill="#fff"/>
+                <ellipse cx="50" cy="128" rx="5" ry="3" fill="#A0522D"/>
+                <path d="M30,108 Q22,92 28,100" stroke="#6B4226" stroke-width="2.5" fill="none"/>
+                <path d="M60,106 Q68,90 64,100" stroke="#6B4226" stroke-width="2.5" fill="none"/>
+                <rect x="72" y="188" width="12" height="38" rx="4" fill="#fff"/>
+                <rect x="95" y="188" width="12" height="38" rx="4" fill="#fff"/>
+                <rect x="122" y="188" width="12" height="38" rx="4" fill="#A0522D"/>
+                <rect x="145" y="188" width="12" height="38" rx="4" fill="#fff"/>
+                <path d="M170,152 Q188,145 182,163" stroke="#fff" stroke-width="3" fill="none"/>
+              </g>
+              <g transform="translate(50,320)">
+                <line x1="30" y1="0" x2="35" y2="-12" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="100" y1="3" x2="104" y2="-10" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="160" y1="0" x2="164" y2="-13" stroke="#4A7C59" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cow-card-body">
+            <h3>Ayrshire</h3>
+            <p class="cow-slogan">La resistante venue d'Ecosse</p>
+            <div class="cow-stats">
+              <span class="cow-stat">7 500 L/an</span>
+              <span class="cow-stat">5% du cheptel</span>
+              <span class="cow-stat">Ecosse</span>
+            </div>
+            <p>Arrivee des Highlands ecossais, l'Ayrshire a su s'adapter aux terrains vallonnes du Quebec. Ses pattes solides et son lait particulierement riche en proteines en font la candidate ideale pour la production de fromages fins.</p>
+          </div>
+        </div>
+
+        <!-- CANADIENNE -->
+        <div class="cow-card reveal" style="transition-delay: 400ms;">
+          <div class="cow-card-svg">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="200" r="145" fill="#E8F5E9"/>
+              <g transform="translate(55,90)">
+                <ellipse cx="100" cy="155" rx="55" ry="35" fill="#3E2723"/>
+                <g opacity="0.3">
+                  <line x1="60" y1="145" x2="65" y2="140" stroke="#2A1B14" stroke-width="0.5"/>
+                  <line x1="80" y1="148" x2="85" y2="143" stroke="#2A1B14" stroke-width="0.5"/>
+                  <line x1="100" y1="142" x2="105" y2="137" stroke="#2A1B14" stroke-width="0.5"/>
+                  <line x1="120" y1="150" x2="125" y2="145" stroke="#2A1B14" stroke-width="0.5"/>
+                </g>
+                <circle cx="45" cy="128" r="18" fill="#3E2723"/>
+                <ellipse cx="33" cy="137" rx="8" ry="5" fill="#5D4037"/>
+                <circle cx="40" cy="121" r="4" fill="#1A1A1A"/>
+                <circle cx="41" cy="120" r="1.8" fill="#fff"/>
+                <path d="M26,110 Q15,95 22,105" stroke="#5D4037" stroke-width="2.5" fill="none"/>
+                <path d="M58,108 Q70,92 65,105" stroke="#5D4037" stroke-width="2.5" fill="none"/>
+                <rect x="62" y="186" width="11" height="35" rx="4" fill="#3E2723"/>
+                <rect x="85" y="186" width="11" height="35" rx="4" fill="#3E2723"/>
+                <rect x="112" y="186" width="11" height="35" rx="4" fill="#3E2723"/>
+                <rect x="133" y="186" width="11" height="35" rx="4" fill="#3E2723"/>
+                <path d="M155,152 Q172,146 167,160" stroke="#3E2723" stroke-width="3" fill="none"/>
+              </g>
+              <g transform="translate(50,320)">
+                <line x1="40" y1="2" x2="44" y2="-11" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="110" y1="0" x2="114" y2="-13" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="170" y1="3" x2="173" y2="-9" stroke="#4A7C59" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cow-card-body">
+            <h3>Canadienne</h3>
+            <p class="cow-slogan">Notre heritage vivant depuis 1608</p>
+            <div class="cow-stats">
+              <span class="cow-stat">5 500 L/an</span>
+              <span class="cow-stat">Race patrimoniale</span>
+              <span class="cow-stat">4% du cheptel</span>
+            </div>
+            <p>Descendante directe des vaches amenees par les colons francais, la Canadienne est la plus ancienne race bovine d'Amerique du Nord. Petite mais incroyablement resistante au froid, elle porte en elle un patrimoine genetique unique et protege.</p>
+          </div>
+        </div>
+
+        <!-- JERSEY -->
+        <div class="cow-card reveal" style="transition-delay: 600ms;">
+          <div class="cow-card-svg">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="200" r="145" fill="#E8F5E9"/>
+              <g transform="translate(60,95)">
+                <ellipse cx="95" cy="150" rx="50" ry="32" fill="#C5A55A"/>
+                <circle cx="42" cy="122" r="17" fill="#C5A55A"/>
+                <ellipse cx="30" cy="130" rx="8" ry="5" fill="#5D4037"/>
+                <circle cx="37" cy="114" r="6" fill="#1A1A1A"/>
+                <circle cx="38" cy="113" r="3" fill="#fff"/>
+                <circle cx="39" cy="112" r="1" fill="#1A1A1A"/>
+                <path d="M27,106 Q22,98 26,102" stroke="#C5A55A" stroke-width="2" fill="none"/>
+                <path d="M54,105 Q58,97 56,102" stroke="#C5A55A" stroke-width="2" fill="none"/>
+                <rect x="58" y="178" width="10" height="35" rx="4" fill="#C5A55A"/>
+                <rect x="78" y="178" width="10" height="35" rx="4" fill="#C5A55A"/>
+                <rect x="105" y="178" width="10" height="35" rx="4" fill="#C5A55A"/>
+                <rect x="125" y="178" width="10" height="35" rx="4" fill="#C5A55A"/>
+                <ellipse cx="98" cy="180" rx="16" ry="10" fill="#F5DEB3"/>
+                <path d="M145,147 Q162,142 158,157" stroke="#C5A55A" stroke-width="2.5" fill="none"/>
+              </g>
+              <g transform="translate(50,320)">
+                <line x1="25" y1="0" x2="29" y2="-12" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="90" y1="2" x2="94" y2="-10" stroke="#4A7C59" stroke-width="2"/>
+                <line x1="155" y1="0" x2="158" y2="-11" stroke="#4A7C59" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cow-card-body">
+            <h3>Jersey</h3>
+            <p class="cow-slogan">La reine du lait riche en matieres grasses</p>
+            <div class="cow-stats">
+              <span class="cow-stat">6 500 L/an</span>
+              <span class="cow-stat">5,2% de gras</span>
+              <span class="cow-stat">Temperament doux</span>
+            </div>
+            <p>Petite mais extraordinairement productive, la Jersey offre le lait le plus riche en matieres grasses - un tresor pour la fabrication de fromage et de beurre. Avec ses grands yeux de biche et son temperament curieux, elle est la favorite des visiteurs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,70 C240,10 480,90 720,50 C960,10 1440,60 1920,40 L1920,100 L0,100 Z" fill="var(--creme)"/></svg>
+    </div>
+  </section>
+
+  <!-- PRODUCTION -->
+  <section id="production">
+    <div class="container">
+      <h2 class="reveal" style="text-align:center;">De la ferme a votre table</h2>
+      <p class="section-intro reveal">Cinq etapes rigoureuses assurent que chaque goutte de lait quebecois arrive fraiche, pure et pleine de saveur jusqu'a vous.</p>
+
+      <div class="production-svg-wrapper reveal">
+        <svg viewBox="0 0 1400 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parcours de production du lait en 5 etapes">
+          <rect x="20" y="20" width="1360" height="380" rx="20" fill="#2D5A3D"/>
+          <path id="milk-path" d="M140,210 C230,120 330,300 420,210 C510,120 610,300 700,210 C790,120 890,300 980,210 C1070,120 1170,300 1260,210" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
+          <!-- Station 1 -->
+          <g class="reveal">
+            <circle cx="140" cy="210" r="45" fill="#fff" stroke="#F5C542" stroke-width="3"/>
+            <circle cx="140" cy="185" r="10" fill="#F5C542"/>
+            <line x1="130" y1="185" x2="125" y2="178" stroke="#F5C542" stroke-width="1.5"/>
+            <line x1="150" y1="185" x2="155" y2="178" stroke="#F5C542" stroke-width="1.5"/>
+            <line x1="140" y1="175" x2="140" y2="170" stroke="#F5C542" stroke-width="1.5"/>
+            <line x1="125" y1="218" x2="125" y2="230" stroke="#4A7C59" stroke-width="2"/>
+            <line x1="135" y1="220" x2="135" y2="235" stroke="#4A7C59" stroke-width="2"/>
+            <line x1="145" y1="218" x2="145" y2="232" stroke="#4A7C59" stroke-width="2"/>
+            <line x1="155" y1="220" x2="155" y2="228" stroke="#4A7C59" stroke-width="2"/>
+            <text x="140" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">Paturage</text>
+          </g>
+          <!-- Station 2 -->
+          <g class="reveal" style="transition-delay:150ms">
+            <circle cx="420" cy="210" r="45" fill="#fff" stroke="#F5C542" stroke-width="3"/>
+            <ellipse cx="410" cy="200" rx="18" ry="12" fill="#6B4226"/>
+            <circle cx="398" cy="193" r="5" fill="#6B4226"/>
+            <line x1="415" y1="215" x2="415" y2="235" stroke="#5B9BD5" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="425" y1="218" x2="425" y2="238" stroke="#5B9BD5" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <rect x="408" y="233" width="22" height="12" rx="2" fill="#C0C0C0"/>
+            <text x="420" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">Traite</text>
+          </g>
+          <!-- Station 3 -->
+          <g class="reveal" style="transition-delay:300ms">
+            <circle cx="700" cy="210" r="45" fill="#fff" stroke="#F5C542" stroke-width="3"/>
+            <rect x="685" y="200" width="30" height="35" rx="5" fill="#C0C0C0"/>
+            <ellipse cx="700" cy="200" rx="16" ry="4" fill="#A0A0A0"/>
+            <g transform="translate(690,185)">
+              <line x1="10" y1="10" x2="10" y2="0" stroke="#5B9BD5" stroke-width="1.5"/>
+              <line x1="5" y1="5" x2="10" y2="0" stroke="#5B9BD5" stroke-width="1.5"/>
+              <line x1="15" y1="5" x2="10" y2="0" stroke="#5B9BD5" stroke-width="1.5"/>
+              <line x1="10" y1="0" x2="10" y2="-3" stroke="#5B9BD5" stroke-width="1.5"/>
+              <line x1="7" y1="3" x2="4" y2="0" stroke="#5B9BD5" stroke-width="1"/>
+              <line x1="13" y1="3" x2="16" y2="0" stroke="#5B9BD5" stroke-width="1"/>
+            </g>
+            <text x="700" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">Stockage</text>
+          </g>
+          <!-- Station 4 -->
+          <g class="reveal" style="transition-delay:450ms">
+            <circle cx="980" cy="210" r="45" fill="#fff" stroke="#F5C542" stroke-width="3"/>
+            <rect x="958" y="205" width="25" height="18" rx="3" fill="#5B9BD5"/>
+            <ellipse cx="990" cy="213" rx="18" ry="10" fill="#C0C0C0"/>
+            <circle cx="965" cy="228" r="5" fill="#6B4226" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="990" cy="228" r="5" fill="#6B4226" stroke="#fff" stroke-width="1.5"/>
+            <rect x="955" y="198" width="12" height="10" rx="2" fill="#5B9BD5"/>
+            <text x="980" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">Transport</text>
+          </g>
+          <!-- Station 5 -->
+          <g class="reveal" style="transition-delay:600ms">
+            <circle cx="1260" cy="210" r="45" fill="#fff" stroke="#F5C542" stroke-width="3"/>
+            <rect x="1245" y="195" width="12" height="30" rx="3" fill="#FAFAF5" stroke="#6B4226" stroke-width="1"/>
+            <rect x="1260" y="200" width="18" height="16" rx="2" fill="#F5C542" stroke="#6B4226" stroke-width="1"/>
+            <circle cx="1269" cy="208" r="2" fill="#6B4226"/>
+            <circle cx="1273" cy="212" r="1.5" fill="#6B4226"/>
+            <rect x="1248" y="230" width="24" height="6" rx="1" fill="#FAFAF5" stroke="#6B4226" stroke-width="0.8"/>
+            <text x="1260" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">Transformation</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="production-steps">
+        <div class="production-step reveal">
+          <h4>Paturage</h4>
+          <p>Alimentation mixte d'herbe fraiche, d'ensilage et de grains. Nos vaches profitent du paturage six mois par an, de mai a octobre.</p>
+        </div>
+        <div class="production-step reveal" style="transition-delay:150ms">
+          <h4>Traite</h4>
+          <p>Deux a trois traites par jour, par robot ou en salle. La vache choisit son moment - hygiene rigoureuse a chaque etape.</p>
+        </div>
+        <div class="production-step reveal" style="transition-delay:300ms">
+          <h4>Stockage</h4>
+          <p>Le lait est refroidi a 4 degres Celsius en moins de deux heures dans des tanks en acier inoxydable, sous brassage continu.</p>
+        </div>
+        <div class="production-step reveal" style="transition-delay:450ms">
+          <h4>Transport</h4>
+          <p>Un camion-citerne passe tous les deux jours. Le chauffeur preleve des echantillons de qualite - 365 jours par an, beau temps, mauvais temps.</p>
+        </div>
+        <div class="production-step reveal" style="transition-delay:600ms">
+          <h4>Transformation</h4>
+          <p>Dans nos usines locales, le lait frais devient fromage, yogourt ou creme en quelques heures. Plus de 700 varietes de fromages naissent au Quebec.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,80 C480,20 960,100 1920,40 L1920,100 L0,100 Z" fill="var(--blanc-lait)"/></svg>
+    </div>
+  </section>
+
+  <!-- CHIFFRES -->
+  <section id="chiffres">
+    <div class="container">
+      <h2 class="reveal" style="text-align:center;">Le Quebec laitier en chiffres</h2>
+      <p class="section-intro reveal">Des chiffres qui temoignent de la vitalite et de l'importance de notre industrie laitiere.</p>
+
+      <div class="stats-grid">
+        <div class="stat-block reveal">
+          <div class="stat-number" data-target="4800">0</div>
+          <div class="stat-label">Fermes familiales</div>
+          <div class="stat-desc">Presque toutes transmises entre generations</div>
+        </div>
+        <div class="stat-block reveal" style="transition-delay:100ms">
+          <div class="stat-number" data-target="360000">0</div>
+          <div class="stat-label">Vaches laitieres</div>
+          <div class="stat-desc">Produisant du lait 365 jours par an</div>
+        </div>
+        <div class="stat-block reveal" style="transition-delay:200ms">
+          <div class="stat-number" data-target="3.3" data-suffix=" milliards" data-decimal="true">0</div>
+          <div class="stat-label">Litres de lait par an</div>
+          <div class="stat-desc">Plus du tiers de la production canadienne</div>
+        </div>
+        <div class="stat-block reveal" style="transition-delay:300ms">
+          <div class="stat-number" data-target="83000">0</div>
+          <div class="stat-label">Emplois</div>
+          <div class="stat-desc">Directs et indirects dans la chaine de valeur</div>
+        </div>
+        <div class="stat-block reveal" style="transition-delay:400ms">
+          <div class="stat-number" data-target="37" data-suffix="%">0</div>
+          <div class="stat-label">Production canadienne</div>
+          <div class="stat-desc">Le Quebec, premier producteur laitier du Canada</div>
+        </div>
+      </div>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,60 C320,20 640,80 960,40 C1280,0 1600,60 1920,30 L1920,100 L0,100 Z" fill="var(--creme)"/></svg>
+    </div>
+  </section>
+
+  <!-- TERROIR -->
+  <section id="terroir">
+    <div class="container">
+      <h2 class="reveal" style="text-align:center;">Terroir et savoir-faire</h2>
+      <p class="section-intro reveal">Du fleuve Saint-Laurent aux Appalaches, chaque region apporte sa touche unique a notre patrimoine laitier.</p>
+
+      <div class="map-layout">
+        <div class="map-svg-container reveal">
+          <svg viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte des regions laitieres du Quebec">
+            <title>Regions laitieres du Quebec</title>
+            <!-- Contour simplifie du Quebec -->
+            <path d="M100,50 L350,30 L500,20 L650,60 L750,120 L780,250 L760,400 L720,500 L680,580 L650,620 L600,680 L550,720 L500,740 L450,760 L400,780 L350,790 L300,800 L250,810 L200,800 L150,770 L100,720 L70,650 L50,580 L40,500 L35,400 L40,300 L50,200 L70,120 Z" fill="#E0E0E0" stroke="#ccc" stroke-width="1"/>
+            <!-- Monteregie -->
+            <path id="region-monteregie" class="region-laitiere" d="M280,680 L320,660 L370,650 L410,660 L430,690 L420,720 L380,740 L330,745 L290,730 L270,710 Z" fill="#2D5A3D" data-name="Monteregie" data-farms="~900 fermes" data-specialty="Patrie du fromage Oka">
+              <title>Monteregie - environ 900 fermes laitieres</title>
+            </path>
+            <!-- Chaudiere-Appalaches -->
+            <path id="region-chaudiere" class="region-laitiere" d="M480,600 L530,580 L580,590 L610,620 L600,660 L560,680 L510,685 L470,670 L460,640 Z" fill="#3A6B4A" data-name="Chaudiere-Appalaches" data-farms="~750 fermes" data-specialty="Tradition fromagere seculaire">
+              <title>Chaudiere-Appalaches - environ 750 fermes laitieres</title>
+            </path>
+            <!-- Centre-du-Quebec -->
+            <path id="region-centre" class="region-laitiere" d="M350,620 L400,605 L440,610 L460,640 L450,670 L410,685 L370,680 L340,660 Z" fill="#4A7C59" data-name="Centre-du-Quebec" data-farms="~600 fermes" data-specialty="Capitale laitiere du Quebec">
+              <title>Centre-du-Quebec - environ 600 fermes laitieres</title>
+            </path>
+            <!-- Estrie -->
+            <path id="region-estrie" class="region-laitiere" d="M380,740 L420,725 L460,730 L490,755 L480,785 L440,795 L400,790 L375,770 Z" fill="#5A8D68" data-name="Estrie" data-farms="~450 fermes" data-specialty="Fromages fins artisanaux">
+              <title>Estrie - environ 450 fermes laitieres</title>
+            </path>
+            <!-- Lanaudiere -->
+            <path id="region-lanaudiere" class="region-laitiere" d="M250,580 L300,560 L340,565 L355,590 L345,620 L310,635 L270,630 L245,610 Z" fill="#6B9E78" data-name="Lanaudiere" data-farms="~350 fermes" data-specialty="Innovation et tradition">
+              <title>Lanaudiere - environ 350 fermes laitieres</title>
+            </path>
+            <!-- Bas-Saint-Laurent -->
+            <path id="region-bas-st-laurent" class="region-laitiere" d="M580,480 L640,460 L700,470 L730,500 L720,540 L680,560 L620,565 L580,545 L565,515 Z" fill="#7CAF88" data-name="Bas-Saint-Laurent" data-farms="~300 fermes" data-specialty="Fromage de l'Ile-aux-Grues">
+              <title>Bas-Saint-Laurent - environ 300 fermes laitieres</title>
+            </path>
+            <!-- Points de reference -->
+            <circle cx="310" cy="700" r="6" fill="#D32F2F"/>
+            <text x="325" y="705" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#D32F2F">Montreal</text>
+            <circle cx="500" cy="620" r="6" fill="#D32F2F"/>
+            <text x="435" y="618" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#D32F2F">Quebec</text>
+            <!-- Legende -->
+            <g transform="translate(580,780)">
+              <text x="0" y="0" font-family="Inter, sans-serif" font-size="11" fill="#6B4226" font-weight="600">Densite de fermes</text>
+              <rect x="0" y="8" width="20" height="10" rx="2" fill="#7CAF88"/>
+              <rect x="25" y="8" width="20" height="10" rx="2" fill="#5A8D68"/>
+              <rect x="50" y="8" width="20" height="10" rx="2" fill="#4A7C59"/>
+              <rect x="75" y="8" width="20" height="10" rx="2" fill="#3A6B4A"/>
+              <rect x="100" y="8" width="20" height="10" rx="2" fill="#2D5A3D"/>
+              <text x="0" y="32" font-family="Inter, sans-serif" font-size="9" fill="#6B4226">Moins</text>
+              <text x="100" y="32" font-family="Inter, sans-serif" font-size="9" fill="#6B4226">Plus</text>
+            </g>
+          </svg>
+        </div>
+        <div class="regions-list">
+          <div class="region-info reveal">
+            <h4>Monteregie</h4>
+            <span class="farm-count">~900 fermes</span>
+            <p>Berceau de l'industrie laitiere, plaines fertiles du Saint-Laurent, patrie du celebre fromage Oka depuis 1893.</p>
+          </div>
+          <div class="region-info reveal" style="transition-delay:100ms">
+            <h4>Chaudiere-Appalaches</h4>
+            <span class="farm-count">~750 fermes</span>
+            <p>Densite remarquable de fermes laitieres, tradition fromagere seculaire, paysages vallonnes propices au paturage.</p>
+          </div>
+          <div class="region-info reveal" style="transition-delay:200ms">
+            <h4>Centre-du-Quebec</h4>
+            <span class="farm-count">~600 fermes</span>
+            <p>Coeur battant de l'industrie, Victoriaville comme capitale laitiere, cooperatives historiques pionnieres.</p>
+          </div>
+          <div class="region-info reveal" style="transition-delay:300ms">
+            <h4>Estrie</h4>
+            <span class="farm-count">~450 fermes</span>
+            <p>Terroir des fromages fins artisanaux, cantons champetres et agrotourisme, excellence fromagere reconnue mondialement.</p>
+          </div>
+          <div class="region-info reveal" style="transition-delay:400ms">
+            <h4>Lanaudiere</h4>
+            <span class="farm-count">~350 fermes</span>
+            <p>Releve agricole dynamique, proximite de Montreal, ou innovation et tradition trouvent leur equilibre.</p>
+          </div>
+          <div class="region-info reveal" style="transition-delay:500ms">
+            <h4>Bas-Saint-Laurent</h4>
+            <span class="farm-count">~300 fermes</span>
+            <p>Grands espaces et air salin du fleuve, celebre fromage de l'Ile-aux-Grues, paysages d'une beaute grandiose.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tooltip" id="map-tooltip">
+      <div class="tooltip-title"></div>
+      <div class="tooltip-farms"></div>
+      <div class="tooltip-specialty"></div>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,80 C480,20 960,100 1920,40 L1920,100 L0,100 Z" fill="var(--blanc-lait)"/></svg>
+    </div>
+  </section>
+
+  <!-- TEMOIGNAGES -->
+  <section id="temoignages">
+    <div class="container">
+      <h2 class="reveal" style="text-align:center;">Paroles de producteurs</h2>
+      <p class="section-intro reveal">Derriere chaque ferme, il y a une famille. Derriere chaque famille, une histoire.</p>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-portrait">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs><clipPath id="circleClip1"><circle cx="100" cy="100" r="95"/></clipPath></defs>
+              <g clip-path="url(#circleClip1)">
+                <rect width="200" height="200" fill="#E8D5B7"/>
+                <rect x="0" y="140" width="200" height="60" fill="#8B2500"/>
+                <g transform="translate(60,65)">
+                  <ellipse cx="40" cy="50" rx="35" ry="40" fill="#D4A373"/>
+                  <path d="M5,30 Q40,0 75,30" fill="#4A7C59"/>
+                  <rect x="0" y="25" width="80" height="12" rx="4" fill="#4A7C59"/>
+                  <rect x="-5" y="30" width="90" height="5" fill="#3A6B4A"/>
+                  <circle cx="28" cy="48" r="3" fill="#3E2723"/>
+                  <circle cx="52" cy="48" r="3" fill="#3E2723"/>
+                  <path d="M30,65 Q40,72 50,65" stroke="#3E2723" stroke-width="2" fill="none"/>
+                  <line x1="20" y1="58" x2="15" y2="55" stroke="#D4A373" stroke-width="1"/>
+                  <line x1="60" y1="58" x2="65" y2="55" stroke="#D4A373" stroke-width="1"/>
+                  <line x1="25" y1="63" x2="20" y2="62" stroke="#D4A373" stroke-width="1"/>
+                </g>
+                <rect x="20" y="150" width="70" height="50" fill="#8B2500"/>
+                <rect x="30" y="150" width="10" height="50" fill="#1A1A1A"/>
+                <rect x="50" y="150" width="10" height="50" fill="#1A1A1A"/>
+                <rect x="70" y="150" width="10" height="50" fill="#1A1A1A"/>
+                <rect x="110" y="150" width="70" height="50" fill="#1A1A1A"/>
+                <rect x="120" y="150" width="10" height="50" fill="#8B2500"/>
+                <rect x="140" y="150" width="10" height="50" fill="#8B2500"/>
+                <rect x="160" y="150" width="10" height="50" fill="#8B2500"/>
+              </g>
+              <circle cx="100" cy="100" r="95" fill="none" stroke="#4A7C59" stroke-width="4"/>
+            </svg>
+          </div>
+          <p class="testimonial-quote">Mon grand-pere trayait ses vaches a la main, mon pere a installe la premiere trayeuse mecanique, et moi j'ai des robots qui travaillent 24 heures sur 24. Mais l'amour du metier, lui, n'a pas change d'une generation a l'autre.</p>
+          <p class="testimonial-name">Jean-Pierre Gagnon</p>
+          <p class="testimonial-detail">3e generation - Chaudiere-Appalaches - 85 vaches</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:200ms">
+          <div class="testimonial-portrait">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs><clipPath id="circleClip2"><circle cx="100" cy="100" r="95"/></clipPath></defs>
+              <g clip-path="url(#circleClip2)">
+                <rect width="200" height="200" fill="#C8E6C9"/>
+                <rect x="0" y="140" width="200" height="60" fill="#5B9BD5"/>
+                <g transform="translate(55,55)">
+                  <ellipse cx="45" cy="55" rx="33" ry="38" fill="#F5DEB3"/>
+                  <path d="M15,35 Q45,10 75,35 Q80,20 70,15 Q55,5 35,8 Q15,12 10,30 Z" fill="#5D4037"/>
+                  <path d="M75,35 Q85,40 80,55" stroke="#5D4037" stroke-width="4" fill="none"/>
+                  <circle cx="33" cy="52" r="3" fill="#3E2723"/>
+                  <circle cx="57" cy="52" r="3" fill="#3E2723"/>
+                  <path d="M35,68 Q45,76 55,68" stroke="#3E2723" stroke-width="2" fill="none"/>
+                </g>
+                <rect x="55" y="145" width="90" height="55" fill="#5B9BD5"/>
+                <rect x="70" y="140" width="60" height="10" fill="#fff"/>
+              </g>
+              <circle cx="100" cy="100" r="95" fill="none" stroke="#5B9BD5" stroke-width="4"/>
+            </svg>
+          </div>
+          <p class="testimonial-quote">J'ai quitte mon bureau en ville pour reprendre une ferme. Chaque matin, quand je vois mes Jersey au paturage avec les montagnes de l'Estrie en toile de fond, je sais que j'ai fait le meilleur choix de ma vie.</p>
+          <p class="testimonial-name">Marie-Eve Bouchard</p>
+          <p class="testimonial-detail">1re generation - Estrie - 45 vaches Jersey</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:400ms">
+          <div class="testimonial-portrait">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs><clipPath id="circleClip3"><circle cx="100" cy="100" r="95"/></clipPath></defs>
+              <g clip-path="url(#circleClip3)">
+                <rect width="200" height="200" fill="#D5D5D5"/>
+                <rect x="0" y="140" width="200" height="60" fill="#4A7C59"/>
+                <g transform="translate(25,55)">
+                  <ellipse cx="45" cy="55" rx="30" ry="36" fill="#D4A373"/>
+                  <rect x="15" y="25" width="60" height="18" rx="6" fill="#909090"/>
+                  <rect x="25" y="70" x2="35" width="40" height="8" rx="3" fill="#8D6E63"/>
+                  <circle cx="33" cy="50" r="3" fill="#3E2723"/>
+                  <circle cx="57" cy="50" r="3" fill="#3E2723"/>
+                </g>
+                <g transform="translate(95,60)">
+                  <ellipse cx="40" cy="50" rx="28" ry="34" fill="#F5DEB3"/>
+                  <path d="M15,30 Q40,12 65,30" fill="#5D4037"/>
+                  <rect x="10" y="25" width="60" height="10" rx="3" fill="#5B9BD5"/>
+                  <circle cx="22" cy="46" r="5" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+                  <circle cx="50" cy="46" r="5" fill="none" stroke="#6B4226" stroke-width="1.5"/>
+                  <line x1="27" y1="46" x2="45" y2="46" stroke="#6B4226" stroke-width="1.5"/>
+                  <circle cx="30" cy="46" r="2.5" fill="#3E2723"/>
+                  <circle cx="52" cy="46" r="2.5" fill="#3E2723"/>
+                  <path d="M32,60 Q40,66 48,60" stroke="#3E2723" stroke-width="1.5" fill="none"/>
+                </g>
+                <rect x="10" y="148" width="85" height="52" fill="#4A7C59"/>
+                <rect x="105" y="148" width="85" height="52" fill="#4A7C59"/>
+              </g>
+              <circle cx="100" cy="100" r="95" fill="none" stroke="#4A7C59" stroke-width="4"/>
+            </svg>
+          </div>
+          <p class="testimonial-quote">Notre ferme nourrit le village depuis 1912. Nos deux enfants etudient en agriculture et representent deja la 5e generation. C'est ca, le vrai developpement durable - celui qui se mesure en generations, pas en trimestres.</p>
+          <p class="testimonial-name">Luc et Sophie Tremblay</p>
+          <p class="testimonial-detail">4e generation - Monteregie - 120 vaches</p>
+        </div>
+      </div>
+    </div>
+    <div class="wave-separator">
+      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,70 C240,10 480,90 720,50 C960,10 1440,60 1920,40 L1920,100 L0,100 Z" fill="var(--bleu-nuit)"/></svg>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-bottle">
+        <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bouteille de lait avec fleur de lys">
+          <defs>
+            <linearGradient id="milkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#f0f0f0" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <path d="M70,380 L70,280 Q70,240 75,220 L75,120 Q75,100 80,90 L80,60 Q80,40 90,35 L90,20 Q90,10 100,10 Q110,10 110,20 L110,35 Q120,40 120,60 L120,90 Q125,100 125,120 L125,220 Q130,240 130,280 L130,380 Q130,395 100,395 Q70,395 70,380 Z" fill="url(#milkFill)" stroke="#1A2744" stroke-width="2.5"/>
+          <path d="M75,320 L75,280 Q75,240 80,225 L80,225 L120,225 Q125,240 125,280 L125,320 L130,380 Q130,395 100,395 Q70,395 70,380 Z" fill="#fff" opacity="0.95"/>
+          <rect x="80" y="85" width="3" height="290" rx="1" fill="#fff" opacity="0.25"/>
+          <rect x="82" y="200" width="36" height="70" rx="8" fill="#F5C542" stroke="#1A2744" stroke-width="1.5"/>
+          <g transform="translate(100,235)">
+            <path d="M0,-18 L4,-8 L0,-12 L-4,-8 Z" fill="#1A2744"/>
+            <path d="M-10,-2 L-4,-8 L0,-4 L4,-8 L10,-2 L6,0 L10,2 L4,8 L0,4 L-4,8 L-10,2 L-6,0 Z" fill="#1A2744"/>
+            <path d="M0,12 L4,8 L0,16 L-4,8 Z" fill="#1A2744"/>
+          </g>
+        </svg>
+      </div>
+      <p class="footer-accroche">Chaque verre de lait du Quebec raconte une histoire de famille.</p>
+      <p class="footer-cta">Soutenez vos productrices et producteurs — choisissez le lait d'ici</p>
+      <div class="footer-links">
+        <a href="https://lait.org" target="_blank" rel="noopener">Producteurs de lait du Quebec</a>
+        <a href="https://upa.qc.ca" target="_blank" rel="noopener">Union des producteurs agricoles</a>
+        <a href="https://fromagersdici.com" target="_blank" rel="noopener">Fromages d'ici</a>
+      </div>
+      <p class="footer-copy">Les Fermes Laitieres du Quebec — Fait avec fierte au Quebec</p>
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    function initScrollAnimations() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion) {
+        reveals.forEach(function(el) { el.classList.add('revealed'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el) { observer.observe(el); });
+    }
+
+    function initCounters() {
+      var counters = document.querySelectorAll('.stat-number[data-target]');
+      if (!counters.length) return;
+
+      function formatNumber(n) {
+        return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function animateCounter(el, target, suffix, isDecimal) {
+        if (prefersReducedMotion) {
+          el.textContent = isDecimal ? target.toFixed(1).replace('.', ',') + suffix : formatNumber(target) + suffix;
+          return;
+        }
+        var duration = 2000;
+        var start = performance.now();
+        function step(timestamp) {
+          var elapsed = timestamp - start;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = eased * target;
+          if (isDecimal) {
+            el.textContent = current.toFixed(1).replace('.', ',') + suffix;
+          } else {
+            el.textContent = formatNumber(current) + suffix;
+          }
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            counters.forEach(function(el) {
+              var target = parseFloat(el.dataset.target);
+              var suffix = el.dataset.suffix || '';
+              var isDecimal = el.dataset.decimal === 'true';
+              animateCounter(el, target, suffix, isDecimal);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      var section = document.getElementById('chiffres');
+      if (section) observer.observe(section);
+    }
+
+    function initNavigation() {
+      var nav = document.querySelector('nav');
+      var links = document.querySelectorAll('.nav-links a');
+      var sections = document.querySelectorAll('section[id]');
+
+      window.addEventListener('scroll', function() {
+        nav.classList.toggle('nav-scrolled', window.scrollY > 80);
+
+        var current = '';
+        sections.forEach(function(section) {
+          if (window.scrollY >= section.offsetTop - 120) {
+            current = section.getAttribute('id');
+          }
+        });
+        links.forEach(function(link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+      });
+
+      links.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          var target = document.querySelector(link.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.body.classList.remove('nav-open');
+        });
+      });
+    }
+
+    function initHamburger() {
+      var btn = document.querySelector('.hamburger');
+      if (!btn) return;
+      btn.addEventListener('click', function() {
+        document.body.classList.toggle('nav-open');
+      });
+    }
+
+    function initParallax() {
+      if (isMobile || prefersReducedMotion) return;
+      var layers = document.querySelectorAll('[data-layer]');
+      if (!layers.length) return;
+      var ticking = false;
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            var scrollY = window.scrollY;
+            if (scrollY < window.innerHeight) {
+              layers.forEach(function(layer) {
+                var speed = parseFloat(layer.dataset.speed) || 0.5;
+                layer.style.transform = 'translateY(' + (scrollY * speed * 0.3) + 'px)';
+              });
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    }
+
+    function initMap() {
+      var tooltip = document.getElementById('map-tooltip');
+      var regions = document.querySelectorAll('.region-laitiere');
+      if (!tooltip || !regions.length) return;
+
+      regions.forEach(function(region) {
+        region.addEventListener('mouseenter', function() {
+          tooltip.querySelector('.tooltip-title').textContent = region.dataset.name;
+          tooltip.querySelector('.tooltip-farms').textContent = region.dataset.farms;
+          tooltip.querySelector('.tooltip-specialty').textContent = region.dataset.specialty;
+          tooltip.style.display = 'block';
+        });
+        region.addEventListener('mousemove', function(e) {
+          tooltip.style.left = (e.pageX + 15) + 'px';
+          tooltip.style.top = (e.pageY - 10) + 'px';
+        });
+        region.addEventListener('mouseleave', function() {
+          tooltip.style.display = 'none';
+        });
+        region.addEventListener('click', function() {
+          tooltip.querySelector('.tooltip-title').textContent = region.dataset.name;
+          tooltip.querySelector('.tooltip-farms').textContent = region.dataset.farms;
+          tooltip.querySelector('.tooltip-specialty').textContent = region.dataset.specialty;
+          var rect = region.getBoundingClientRect();
+          tooltip.style.left = (rect.left + rect.width / 2) + 'px';
+          tooltip.style.top = (rect.bottom + window.scrollY + 10) + 'px';
+          tooltip.style.display = tooltip.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.region-laitiere') && !e.target.closest('.tooltip')) {
+          tooltip.style.display = 'none';
+        }
+      });
+    }
+
+    function initMilkPath() {
+      var path = document.getElementById('milk-path');
+      if (!path || prefersReducedMotion) return;
+      var length = path.getTotalLength();
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+      path.style.opacity = '0.6';
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            path.style.transition = 'stroke-dashoffset 2s ease-in-out, opacity 1s ease';
+            path.style.strokeDashoffset = '0';
+            path.style.opacity = '0.6';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      var section = document.getElementById('production');
+      if (section) observer.observe(section);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initScrollAnimations();
+      initCounters();
+      initNavigation();
+      initHamburger();
+      initParallax();
+      initMap();
+      initMilkPath();
+    });
+  })();
+  </script>
+</body>
+</html>
