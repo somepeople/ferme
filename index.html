@@ -47,26 +47,35 @@
     nav {
       position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem; height: 80px;
-      background: transparent; transition: all 300ms ease;
+      padding: 0 3rem; height: 80px;
+      background: transparent; transition: all 400ms ease;
     }
     nav.nav-scrolled {
-      background: rgba(250,250,245,0.97);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      background: rgba(250,250,245,0.95);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      height: 70px;
     }
     .nav-logo {
       font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
       color: #fff; text-decoration: none; transition: color 300ms ease;
+      display: flex; align-items: center; gap: 10px;
     }
+    .nav-logo-icon { width: 32px; height: 32px; transition: transform 400ms ease; }
+    .nav-logo:hover .nav-logo-icon { transform: rotate(10deg) scale(1.1); }
     nav.nav-scrolled .nav-logo { color: var(--brun-terre); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
     .nav-links a {
       color: #fff; text-decoration: none; font-size: 15px; font-weight: 500;
       padding-bottom: 4px; border-bottom: 2px solid transparent;
-      transition: all 300ms ease;
+      transition: all 300ms ease; position: relative;
     }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; width: 0; height: 2px;
+      background: var(--or-recolte); transition: all 300ms ease; transform: translateX(-50%);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
     nav.nav-scrolled .nav-links a { color: var(--brun-terre); }
-    .nav-links a:hover, .nav-links a.active { border-bottom-color: var(--or-recolte); }
     .hamburger {
       display: none; flex-direction: column; gap: 5px; cursor: pointer;
       background: none; border: none; padding: 5px; z-index: 1001;
@@ -93,17 +102,46 @@
 
     /* HERO */
     #hero {
-      height: 100vh; min-height: 600px; display: flex; align-items: center;
+      height: 100vh; min-height: 700px; display: flex; align-items: center;
       justify-content: center; text-align: center; overflow: hidden;
       position: relative; background: var(--vert-prairie);
     }
     .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hero-bg svg { width: 100%; height: 100%; object-fit: cover; }
-    .hero-content { position: relative; z-index: 10; max-width: 800px; padding: 0 2rem; }
-    .hero-content h1 { color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,0.3); margin-bottom: 1rem; }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 5;
+      background: radial-gradient(ellipse at center 40%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.4) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 10; max-width: 850px; padding: 0 2rem;
+      animation: heroFadeIn 1.2s ease-out;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-block; padding: 8px 24px; border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 50px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.9);
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px); background: rgba(255,255,255,0.08);
+      animation: heroFadeIn 1s ease-out 0.2s both;
+    }
+    .hero-content h1 {
+      color: #fff; margin-bottom: 1.2rem;
+      text-shadow: 0 2px 40px rgba(0,0,0,0.4), 0 0 80px rgba(0,0,0,0.1);
+      font-size: 64px; letter-spacing: -0.5px;
+      animation: heroFadeIn 1s ease-out 0.4s both;
+    }
     .hero-content .subtitle {
-      font-family: 'Caveat', cursive; font-size: 24px; color: rgba(255,255,255,0.9);
-      margin-bottom: 2.5rem;
+      font-family: 'Inter', sans-serif; font-size: 19px; color: rgba(255,255,255,0.92);
+      margin-bottom: 2.5rem; line-height: 1.7; max-width: 650px; margin-left: auto; margin-right: auto;
+      font-weight: 400;
+      animation: heroFadeIn 1s ease-out 0.6s both;
+    }
+    .hero-cta-group {
+      display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;
+      animation: heroFadeIn 1s ease-out 0.8s both;
     }
     .cta-btn {
       display: inline-block; background: var(--or-recolte); color: var(--brun-terre);
@@ -111,7 +149,36 @@
       text-decoration: none; transition: all 300ms ease;
       box-shadow: 0 4px 20px rgba(245,197,66,0.4);
     }
-    .cta-btn:hover { transform: scale(1.05); box-shadow: 0 6px 30px rgba(245,197,66,0.5); text-decoration: none; }
+    .cta-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 35px rgba(245,197,66,0.5); text-decoration: none; }
+    .cta-btn-outline {
+      display: inline-block; padding: 16px 36px; border-radius: 50px;
+      font-weight: 600; font-size: 16px; text-decoration: none;
+      color: #fff; border: 2px solid rgba(255,255,255,0.6);
+      transition: all 300ms ease; backdrop-filter: blur(4px);
+      background: rgba(255,255,255,0.08);
+    }
+    .cta-btn-outline:hover { background: rgba(255,255,255,0.2); border-color: #fff; text-decoration: none; }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem; margin-top: 3.5rem;
+      animation: heroFadeIn 1s ease-out 1s both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-number {
+      font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700;
+      color: var(--or-recolte); line-height: 1;
+    }
+    .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .hero-scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 10; animation: scrollBounce 2s ease-in-out infinite;
+      color: rgba(255,255,255,0.7); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+    .hero-scroll-indicator svg { width: 24px; height: 24px; }
 
     /* HISTOIRE */
     .timeline-container { max-width: 900px; margin: 3rem auto 0; }
@@ -242,7 +309,13 @@
       .testimonial-grid { flex-direction: column; align-items: center; }
       .testimonial-card { flex: 0 1 100%; }
       .production-steps { flex-direction: column; }
-      .hero-content .subtitle { font-size: 20px; }
+      .hero-content .subtitle { font-size: 16px; }
+      .hero-content h1 { font-size: 36px; }
+      .hero-stats { gap: 1.5rem; margin-top: 2.5rem; }
+      .hero-stat-number { font-size: 26px; }
+      .hero-badge { font-size: 11px; padding: 6px 16px; }
+      .hero-scroll-indicator { display: none; }
+      nav { padding: 0 1.5rem; }
       .map-svg-container { min-width: unset; width: 100%; }
     }
   </style>
@@ -251,7 +324,14 @@
 
   <!-- NAVIGATION -->
   <nav>
-    <a href="#hero" class="nav-logo">Fermes Laitieres QC</a>
+    <a href="#hero" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16,2 C16,2 8,10 8,18 C8,22.4 11.6,26 16,26 C20.4,26 24,22.4 24,18 C24,10 16,2 16,2 Z" fill="currentColor" opacity="0.9"/>
+        <path d="M16,8 C16,8 12,13 12,17 C12,19.2 13.8,21 16,21 C18.2,21 20,19.2 20,17 C20,13 16,8 16,8 Z" fill="currentColor" opacity="0.4"/>
+        <ellipse cx="16" cy="28" rx="6" ry="2" fill="currentColor" opacity="0.15"/>
+      </svg>
+      Fermes Laitieres QC
+    </a>
     <ul class="nav-links">
       <li><a href="#histoire">Histoire</a></li>
       <li><a href="#vaches">Nos vaches</a></li>
@@ -271,154 +351,277 @@
       <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paysage panoramique d'une ferme laitiere quebecoise au lever du soleil">
         <defs>
           <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFB5B5"/>
-            <stop offset="40%" stop-color="#5B9BD5"/>
-            <stop offset="100%" stop-color="#d4e8f7"/>
+            <stop offset="0%" stop-color="#2A1B3D"/>
+            <stop offset="15%" stop-color="#FF8C69"/>
+            <stop offset="35%" stop-color="#FFB347"/>
+            <stop offset="55%" stop-color="#87CEEB"/>
+            <stop offset="100%" stop-color="#B8D4E8"/>
           </linearGradient>
-          <radialGradient id="sunGlow" cx="70%" cy="20%" r="15%">
-            <stop offset="0%" stop-color="#F5C542" stop-opacity="1"/>
-            <stop offset="50%" stop-color="#F5C542" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#F5C542" stop-opacity="0"/>
+          <radialGradient id="sunGlow" cx="75%" cy="22%" r="20%">
+            <stop offset="0%" stop-color="#FFE566" stop-opacity="1"/>
+            <stop offset="30%" stop-color="#F5C542" stop-opacity="0.6"/>
+            <stop offset="60%" stop-color="#FF8C69" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#FF8C69" stop-opacity="0"/>
           </radialGradient>
+          <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#fff" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="pondGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#87CEEB" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#5B9BD5" stop-opacity="0.7"/>
+          </linearGradient>
         </defs>
         <g data-layer="sky" data-speed="0.1">
           <rect width="1920" height="1080" fill="url(#skyGrad)"/>
-          <circle cx="1344" cy="180" r="200" fill="url(#sunGlow)"/>
-          <circle cx="1344" cy="180" r="50" fill="#F5C542" opacity="0.9"/>
-          <ellipse cx="400" cy="200" rx="120" ry="35" fill="#fff" opacity="0.6"/>
-          <ellipse cx="450" cy="190" rx="80" ry="28" fill="#fff" opacity="0.7"/>
-          <ellipse cx="900" cy="160" rx="100" ry="30" fill="#fff" opacity="0.5"/>
-          <ellipse cx="1500" cy="280" rx="90" ry="25" fill="#fff" opacity="0.55"/>
+          <!-- Etoiles du matin -->
+          <circle cx="200" cy="60" r="1.5" fill="#fff" opacity="0.6"/>
+          <circle cx="500" cy="90" r="1" fill="#fff" opacity="0.4"/>
+          <circle cx="350" cy="40" r="1.2" fill="#fff" opacity="0.5"/>
+          <circle cx="1100" cy="70" r="1" fill="#fff" opacity="0.3"/>
+          <circle cx="1700" cy="50" r="1.5" fill="#fff" opacity="0.35"/>
+          <circle cx="1550" cy="100" r="1" fill="#fff" opacity="0.25"/>
+          <!-- Soleil levant -->
+          <circle cx="1440" cy="200" r="280" fill="url(#sunGlow)"/>
+          <circle cx="1440" cy="200" r="55" fill="#FFE566" opacity="0.95"/>
+          <circle cx="1440" cy="200" r="70" fill="#FFE566" opacity="0.2"/>
+          <!-- Nuages colores par le lever -->
+          <ellipse cx="300" cy="180" rx="140" ry="35" fill="#fff" opacity="0.45"/>
+          <ellipse cx="360" cy="170" rx="90" ry="28" fill="#FFD4B8" opacity="0.5"/>
+          <ellipse cx="800" cy="140" rx="110" ry="32" fill="#fff" opacity="0.4"/>
+          <ellipse cx="850" cy="135" rx="70" ry="22" fill="#FFD4B8" opacity="0.35"/>
+          <ellipse cx="1600" cy="260" rx="95" ry="26" fill="#fff" opacity="0.5"/>
+          <ellipse cx="1160" cy="110" rx="65" ry="20" fill="#FFD4B8" opacity="0.3"/>
+          <!-- Trainee de vol d'oiseaux -->
+          <g opacity="0.3" fill="none" stroke="#2A1B3D" stroke-width="1.5">
+            <path d="M600,250 Q605,244 610,250 Q615,244 620,250"/>
+            <path d="M635,240 Q640,234 645,240 Q650,234 655,240"/>
+            <path d="M620,260 Q625,254 630,260"/>
+            <path d="M580,255 Q585,249 590,255 Q595,249 600,255"/>
+            <path d="M650,250 Q655,244 660,250"/>
+          </g>
         </g>
         <g data-layer="hills-back" data-speed="0.3">
-          <path d="M0,550 C200,420 400,480 600,430 C800,380 1000,460 1200,410 C1400,360 1600,440 1920,400 L1920,650 L0,650 Z" fill="#2D5A3D"/>
-          <path d="M0,600 C300,500 500,560 800,490 C1100,420 1300,530 1920,460 L1920,700 L0,700 Z" fill="#356B47"/>
-          <polygon points="350,480 365,430 380,480" fill="#1E4D2E" opacity="0.7"/>
-          <polygon points="370,485 385,440 400,485" fill="#245534" opacity="0.6"/>
-          <polygon points="800,440 815,390 830,440" fill="#1E4D2E" opacity="0.7"/>
-          <polygon points="820,445 835,400 850,445" fill="#245534" opacity="0.6"/>
-          <polygon points="1250,395 1265,348 1280,395" fill="#1E4D2E" opacity="0.7"/>
-          <polygon points="1270,400 1285,358 1300,400" fill="#245534" opacity="0.6"/>
-          <polygon points="1290,405 1305,365 1320,405" fill="#1E4D2E" opacity="0.5"/>
+          <path d="M0,520 C180,400 380,470 580,410 C780,350 980,440 1200,390 C1420,340 1620,420 1920,380 L1920,650 L0,650 Z" fill="#1E4D2E"/>
+          <path d="M0,580 C280,480 480,550 780,470 C1080,390 1280,510 1920,440 L1920,700 L0,700 Z" fill="#2D5A3D"/>
+          <!-- Sapins au loin -->
+          <polygon points="340,470 348,425 356,470" fill="#1A4428" opacity="0.7"/>
+          <polygon points="355,475 363,435 371,475" fill="#1E4D2E" opacity="0.6"/>
+          <polygon points="365,478 373,442 381,478" fill="#1A4428" opacity="0.5"/>
+          <polygon points="790,420 798,375 806,420" fill="#1A4428" opacity="0.7"/>
+          <polygon points="810,428 818,388 826,428" fill="#1E4D2E" opacity="0.6"/>
+          <polygon points="1240,378 1248,330 1256,378" fill="#1A4428" opacity="0.7"/>
+          <polygon points="1260,385 1268,342 1276,385" fill="#1E4D2E" opacity="0.6"/>
+          <polygon points="1280,390 1288,352 1296,390" fill="#1A4428" opacity="0.5"/>
+          <polygon points="1300,395 1308,360 1316,395" fill="#1E4D2E" opacity="0.45"/>
+          <!-- Brume entre les collines -->
+          <rect x="0" y="560" width="1920" height="80" fill="url(#mistGrad)"/>
         </g>
         <g data-layer="hills-front" data-speed="0.5">
-          <path d="M0,680 C150,620 350,670 550,640 C750,610 950,680 1150,650 C1350,620 1550,660 1920,630 L1920,780 L0,780 Z" fill="#4A7C59"/>
-          <rect x="1500" y="560" width="30" height="120" rx="5" fill="#C0C0C0" opacity="0.6"/>
-          <ellipse cx="1515" cy="555" rx="22" ry="10" fill="#A8A8A8" opacity="0.6"/>
-          <g opacity="0.5">
-            <line x1="200" y1="680" x2="200" y2="660" stroke="#6B4226" stroke-width="3"/>
-            <line x1="280" y1="670" x2="280" y2="650" stroke="#6B4226" stroke-width="3"/>
-            <line x1="360" y1="665" x2="360" y2="645" stroke="#6B4226" stroke-width="3"/>
-            <line x1="200" y1="665" x2="360" y2="650" stroke="#6B4226" stroke-width="1.5"/>
+          <path d="M0,660 C130,600 330,660 530,620 C730,580 930,660 1130,630 C1330,600 1530,645 1920,610 L1920,780 L0,780 Z" fill="#3A6B4A"/>
+          <path d="M0,690 C200,650 400,700 600,670 C800,640 1000,700 1200,680 C1400,660 1700,690 1920,670 L1920,780 L0,780 Z" fill="#4A7C59"/>
+          <!-- Silo distant -->
+          <rect x="1520" y="540" width="28" height="110" rx="5" fill="#B8B8B8" opacity="0.6"/>
+          <ellipse cx="1534" cy="535" rx="20" ry="8" fill="#A0A0A0" opacity="0.6"/>
+          <!-- Bosquets d'arbres ronds -->
+          <circle cx="160" cy="660" r="18" fill="#3A6B4A" opacity="0.7"/>
+          <circle cx="180" cy="655" r="15" fill="#2D5A3D" opacity="0.7"/>
+          <circle cx="175" cy="665" r="12" fill="#4A7C59" opacity="0.5"/>
+          <circle cx="1700" cy="640" r="16" fill="#3A6B4A" opacity="0.6"/>
+          <circle cx="1720" cy="635" r="14" fill="#2D5A3D" opacity="0.6"/>
+          <!-- Cloture au loin -->
+          <g opacity="0.4">
+            <line x1="200" y1="700" x2="200" y2="680" stroke="#6B4226" stroke-width="2.5"/>
+            <line x1="280" y1="695" x2="280" y2="675" stroke="#6B4226" stroke-width="2.5"/>
+            <line x1="360" y1="690" x2="360" y2="670" stroke="#6B4226" stroke-width="2.5"/>
+            <line x1="440" y1="685" x2="440" y2="665" stroke="#6B4226" stroke-width="2.5"/>
+            <line x1="200" y1="685" x2="440" y2="670" stroke="#6B4226" stroke-width="1.5"/>
+            <line x1="200" y1="695" x2="440" y2="680" stroke="#6B4226" stroke-width="1.5"/>
           </g>
         </g>
         <g data-layer="buildings" data-speed="0.7">
-          <rect x="650" y="620" width="200" height="150" fill="#8B2500" rx="2"/>
-          <polygon points="630,620 750,540 870,620" fill="#707070"/>
-          <rect x="710" y="700" width="40" height="70" fill="#FAFAF5" rx="1"/>
-          <rect x="760" y="700" width="40" height="70" fill="#F5F0E1" rx="1"/>
-          <rect x="720" y="570" width="20" height="20" fill="#FAFAF5" opacity="0.8"/>
-          <line x1="730" y1="570" x2="730" y2="590" stroke="#8B2500" stroke-width="1.5"/>
-          <line x1="720" y1="580" x2="740" y2="580" stroke="#8B2500" stroke-width="1.5"/>
-          <line x1="750" y1="540" x2="750" y2="520" stroke="#6B4226" stroke-width="2"/>
-          <polygon points="745,520 750,505 755,520 760,520 752,512 755,525 750,518 745,525 748,512 740,520" fill="#6B4226"/>
-          <rect x="880" y="680" width="100" height="90" fill="#FAFAF5" rx="2"/>
-          <polygon points="870,680 930,650 990,680" fill="#A0A0A0"/>
-          <rect x="910" y="720" width="25" height="50" fill="#D4E8F7" rx="1"/>
+          <!-- Chemin de terre vers la grange -->
+          <path d="M750,770 Q740,740 730,720 Q720,700 750,680" fill="none" stroke="#8B7355" stroke-width="12" opacity="0.3" stroke-linecap="round"/>
+          <path d="M750,770 Q760,740 770,720 Q780,700 760,680" fill="none" stroke="#8B7355" stroke-width="12" opacity="0.2" stroke-linecap="round"/>
+          <!-- Grange principale -->
+          <rect x="640" y="610" width="220" height="160" fill="#8B2500" rx="3"/>
+          <rect x="640" y="610" width="220" height="160" fill="#7A2000" rx="3" opacity="0.3"/>
+          <polygon points="620,610 750,520 880,610" fill="#606060"/>
+          <polygon points="625,612 750,525 875,612" fill="#707070"/>
+          <!-- Portes de grange -->
+          <rect x="700" y="695" width="45" height="75" fill="#FAFAF5" rx="2"/>
+          <rect x="755" y="695" width="45" height="75" fill="#F0EDE4" rx="2"/>
+          <line x1="722" y1="695" x2="722" y2="770" stroke="#D4D0C5" stroke-width="1"/>
+          <line x1="777" y1="695" x2="777" y2="770" stroke="#D4D0C5" stroke-width="1"/>
+          <!-- Fenetre du pignon -->
+          <circle cx="750" cy="570" r="14" fill="#FAFAF5" opacity="0.85"/>
+          <line x1="750" y1="556" x2="750" y2="584" stroke="#8B2500" stroke-width="2"/>
+          <line x1="736" y1="570" x2="764" y2="570" stroke="#8B2500" stroke-width="2"/>
+          <!-- Girouette -->
+          <line x1="750" y1="520" x2="750" y2="495" stroke="#4A4A4A" stroke-width="2"/>
+          <path d="M740,500 L750,490 L760,500 L750,497 Z" fill="#4A4A4A"/>
+          <!-- Fenetre laterale -->
+          <rect x="660" y="640" width="22" height="22" fill="#F5DEB3" rx="1" opacity="0.7"/>
+          <line x1="671" y1="640" x2="671" y2="662" stroke="#8B2500" stroke-width="1"/>
+          <line x1="660" y1="651" x2="682" y2="651" stroke="#8B2500" stroke-width="1"/>
+          <rect x="830" y="640" width="22" height="22" fill="#F5DEB3" rx="1" opacity="0.7"/>
+          <!-- Laiterie -->
+          <rect x="900" y="670" width="110" height="100" fill="#FAFAF5" rx="2"/>
+          <polygon points="890,670 955,638 1020,670" fill="#A0A0A0"/>
+          <rect x="935" y="715" width="28" height="55" fill="#D4E8F7" rx="1"/>
+          <rect x="910" y="690" width="16" height="16" fill="#D4E8F7" rx="1" opacity="0.7"/>
+          <!-- Erable solitaire pres de la grange -->
+          <rect x="580" y="660" width="8" height="50" rx="2" fill="#5D4037"/>
+          <circle cx="584" cy="645" r="25" fill="#3A6B4A" opacity="0.8"/>
+          <circle cx="575" cy="640" r="18" fill="#4A7C59" opacity="0.7"/>
+          <circle cx="595" cy="638" r="16" fill="#2D5A3D" opacity="0.6"/>
         </g>
         <g data-layer="foreground" data-speed="1.0">
-          <path d="M0,780 C300,760 600,790 960,770 C1300,750 1600,780 1920,760 L1920,1080 L0,1080 Z" fill="#6B9E4B"/>
-          <g opacity="0.3">
-            <line x1="100" y1="850" x2="105" y2="835" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="200" y1="840" x2="205" y2="825" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="350" y1="855" x2="355" y2="840" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="500" y1="845" x2="505" y2="830" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="700" y1="835" x2="705" y2="820" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="900" y1="850" x2="905" y2="835" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="1100" y1="840" x2="1105" y2="825" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="1300" y1="830" x2="1305" y2="815" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="1500" y1="845" x2="1505" y2="830" stroke="#4A7C39" stroke-width="1"/>
-            <line x1="1700" y1="835" x2="1705" y2="820" stroke="#4A7C39" stroke-width="1"/>
+          <path d="M0,770 C250,750 500,780 800,760 C1100,740 1400,770 1920,750 L1920,1080 L0,1080 Z" fill="#5E9340"/>
+          <path d="M0,790 C300,775 600,800 960,785 C1300,770 1600,790 1920,775 L1920,1080 L0,1080 Z" fill="#6B9E4B"/>
+          <!-- Texture d'herbe -->
+          <g opacity="0.25">
+            <line x1="80" y1="850" x2="84" y2="832" stroke="#4A7C39" stroke-width="1.2"/>
+            <line x1="85" y1="852" x2="89" y2="836" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="180" y1="840" x2="184" y2="822" stroke="#4A7C39" stroke-width="1.2"/>
+            <line x1="320" y1="855" x2="324" y2="838" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="480" y1="845" x2="484" y2="828" stroke="#4A7C39" stroke-width="1.2"/>
+            <line x1="620" y1="838" x2="624" y2="820" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="780" y1="842" x2="784" y2="824" stroke="#4A7C39" stroke-width="1.2"/>
+            <line x1="950" y1="850" x2="954" y2="833" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1120" y1="840" x2="1124" y2="822" stroke="#4A7C39" stroke-width="1.2"/>
+            <line x1="1280" y1="835" x2="1284" y2="818" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1440" y1="845" x2="1444" y2="828" stroke="#4A7C39" stroke-width="1.2"/>
+            <line x1="1600" y1="838" x2="1604" y2="820" stroke="#4A7C39" stroke-width="1"/>
+            <line x1="1760" y1="842" x2="1764" y2="824" stroke="#4A7C39" stroke-width="1.2"/>
           </g>
-          <!-- Vache 1 broutant -->
-          <g transform="translate(300, 810)">
-            <ellipse cx="0" cy="0" rx="45" ry="25" fill="#fff"/>
-            <circle cx="-40" cy="-10" r="14" fill="#fff"/>
-            <ellipse cx="-50" cy="0" rx="8" ry="5" fill="#FFD1DC"/>
-            <rect x="-25" y="20" width="8" height="25" rx="3" fill="#fff"/>
-            <rect x="-5" y="20" width="8" height="25" rx="3" fill="#fff"/>
-            <rect x="15" y="20" width="8" height="25" rx="3" fill="#fff"/>
-            <rect x="30" y="20" width="8" height="25" rx="3" fill="#fff"/>
-            <ellipse cx="10" cy="5" rx="20" ry="12" fill="#1A1A1A"/>
-            <ellipse cx="-30" cy="-5" rx="10" ry="8" fill="#1A1A1A"/>
-            <circle cx="-45" cy="-14" r="2" fill="#1A1A1A"/>
+          <!-- Petit etang/mare -->
+          <ellipse cx="1650" cy="830" rx="60" ry="18" fill="url(#pondGrad)" opacity="0.5"/>
+          <ellipse cx="1650" cy="828" rx="40" ry="10" fill="#fff" opacity="0.1"/>
+          <!-- Vache 1 broutant (tete baissee) -->
+          <g transform="translate(250, 810)">
+            <ellipse cx="0" cy="0" rx="48" ry="26" fill="#fff"/>
+            <circle cx="-42" cy="5" r="14" fill="#fff"/>
+            <ellipse cx="-52" cy="12" rx="8" ry="5" fill="#FFD1DC"/>
+            <rect x="-25" y="22" width="9" height="26" rx="4" fill="#fff"/>
+            <rect x="-5" y="22" width="9" height="26" rx="4" fill="#fff"/>
+            <rect x="15" y="22" width="9" height="26" rx="4" fill="#1A1A1A"/>
+            <rect x="32" y="22" width="9" height="26" rx="4" fill="#fff"/>
+            <ellipse cx="12" cy="5" rx="22" ry="13" fill="#1A1A1A"/>
+            <ellipse cx="-28" cy="-3" rx="12" ry="8" fill="#1A1A1A"/>
+            <circle cx="-47" cy="-1" r="2.5" fill="#1A1A1A"/>
+            <ellipse cx="5" cy="22" rx="10" ry="6" fill="#FFD1DC" opacity="0.7"/>
           </g>
-          <!-- Vache 2 debout -->
-          <g transform="translate(550, 800)">
-            <ellipse cx="0" cy="0" rx="40" ry="22" fill="#fff"/>
-            <circle cx="-35" cy="-15" r="12" fill="#fff"/>
-            <ellipse cx="-43" cy="-8" rx="6" ry="4" fill="#FFD1DC"/>
-            <rect x="-20" y="18" width="7" height="28" rx="3" fill="#fff"/>
-            <rect x="-5" y="18" width="7" height="28" rx="3" fill="#fff"/>
-            <rect x="12" y="18" width="7" height="28" rx="3" fill="#fff"/>
-            <rect x="25" y="18" width="7" height="28" rx="3" fill="#fff"/>
-            <ellipse cx="5" cy="3" rx="18" ry="10" fill="#1A1A1A"/>
-            <circle cx="-40" cy="-18" r="2" fill="#1A1A1A"/>
-            <path d="M38,0 Q50,-5 45,8" stroke="#fff" stroke-width="2" fill="none"/>
+          <!-- Vache 2 debout regardant -->
+          <g transform="translate(520, 795)">
+            <ellipse cx="0" cy="0" rx="42" ry="24" fill="#fff"/>
+            <circle cx="-38" cy="-18" r="14" fill="#fff"/>
+            <ellipse cx="-48" cy="-10" rx="7" ry="4.5" fill="#FFD1DC"/>
+            <rect x="-22" y="20" width="8" height="30" rx="3" fill="#fff"/>
+            <rect x="-5" y="20" width="8" height="30" rx="3" fill="#1A1A1A"/>
+            <rect x="12" y="20" width="8" height="30" rx="3" fill="#fff"/>
+            <rect x="28" y="20" width="8" height="30" rx="3" fill="#1A1A1A"/>
+            <ellipse cx="8" cy="3" rx="20" ry="11" fill="#1A1A1A"/>
+            <circle cx="-43" cy="-22" r="3" fill="#1A1A1A"/>
+            <circle cx="-42" cy="-23" r="1.2" fill="#fff"/>
+            <path d="M-30,-30 Q-24,-38 -28,-30" stroke="#1A1A1A" stroke-width="1.5" fill="none"/>
+            <path d="M-48,-28 Q-54,-36 -50,-28" stroke="#1A1A1A" stroke-width="1.5" fill="none"/>
+            <path d="M40,0 Q55,-5 48,10" stroke="#fff" stroke-width="2.5" fill="none"/>
           </g>
           <!-- Vache 3 couchee -->
-          <g transform="translate(1000, 830)">
-            <ellipse cx="0" cy="0" rx="45" ry="18" fill="#fff"/>
-            <circle cx="-38" cy="-12" r="13" fill="#fff"/>
-            <ellipse cx="-47" cy="-5" rx="7" ry="4" fill="#FFD1DC"/>
-            <ellipse cx="15" cy="5" rx="22" ry="10" fill="#1A1A1A"/>
-            <ellipse cx="-25" cy="-3" rx="8" ry="6" fill="#1A1A1A"/>
-            <circle cx="-42" cy="-16" r="2" fill="#1A1A1A"/>
+          <g transform="translate(950, 835)">
+            <ellipse cx="0" cy="0" rx="50" ry="20" fill="#fff"/>
+            <circle cx="-42" cy="-14" r="14" fill="#fff"/>
+            <ellipse cx="-52" cy="-6" rx="7" ry="4.5" fill="#FFD1DC"/>
+            <ellipse cx="18" cy="5" rx="24" ry="11" fill="#1A1A1A"/>
+            <ellipse cx="-28" cy="-4" rx="10" ry="7" fill="#1A1A1A"/>
+            <circle cx="-47" cy="-18" r="2.5" fill="#1A1A1A"/>
+            <circle cx="-46" cy="-19" r="1" fill="#fff"/>
           </g>
-          <!-- Vache 4 debout loin -->
-          <g transform="translate(1400, 790) scale(0.7)">
-            <ellipse cx="0" cy="0" rx="40" ry="22" fill="#fff"/>
-            <circle cx="-35" cy="-15" r="12" fill="#fff"/>
-            <rect x="-18" y="18" width="7" height="25" rx="3" fill="#fff"/>
-            <rect x="-3" y="18" width="7" height="25" rx="3" fill="#fff"/>
-            <rect x="12" y="18" width="7" height="25" rx="3" fill="#fff"/>
-            <rect x="25" y="18" width="7" height="25" rx="3" fill="#fff"/>
-            <ellipse cx="8" cy="2" rx="15" ry="9" fill="#1A1A1A"/>
-            <circle cx="-40" cy="-18" r="2" fill="#1A1A1A"/>
+          <!-- Vache 4 debout au loin -->
+          <g transform="translate(1350, 790) scale(0.65)">
+            <ellipse cx="0" cy="0" rx="42" ry="23" fill="#fff"/>
+            <circle cx="-37" cy="-16" r="13" fill="#fff"/>
+            <rect x="-20" y="19" width="8" height="28" rx="3" fill="#fff"/>
+            <rect x="-3" y="19" width="8" height="28" rx="3" fill="#1A1A1A"/>
+            <rect x="14" y="19" width="8" height="28" rx="3" fill="#fff"/>
+            <rect x="28" y="19" width="8" height="28" rx="3" fill="#fff"/>
+            <ellipse cx="10" cy="3" rx="18" ry="10" fill="#1A1A1A"/>
+            <circle cx="-42" cy="-20" r="2" fill="#1A1A1A"/>
+          </g>
+          <!-- Vache 5 - veau pres de la mere -->
+          <g transform="translate(310, 840) scale(0.5)">
+            <ellipse cx="0" cy="0" rx="35" ry="18" fill="#fff"/>
+            <circle cx="-28" cy="-12" r="10" fill="#fff"/>
+            <rect x="-15" y="14" width="6" height="20" rx="3" fill="#fff"/>
+            <rect x="0" y="14" width="6" height="20" rx="3" fill="#fff"/>
+            <rect x="10" y="14" width="6" height="20" rx="3" fill="#1A1A1A"/>
+            <rect x="20" y="14" width="6" height="20" rx="3" fill="#fff"/>
+            <ellipse cx="5" cy="2" rx="12" ry="7" fill="#1A1A1A"/>
+            <circle cx="-32" cy="-16" r="2" fill="#1A1A1A"/>
           </g>
           <!-- Cloture premier plan -->
           <g>
-            <rect x="50" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
-            <rect x="250" y="895" width="8" height="65" rx="2" fill="#6B4226"/>
-            <rect x="450" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
-            <rect x="650" y="898" width="8" height="62" rx="2" fill="#6B4226"/>
-            <rect x="850" y="895" width="8" height="65" rx="2" fill="#6B4226"/>
-            <rect x="1050" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
-            <rect x="1250" y="897" width="8" height="63" rx="2" fill="#6B4226"/>
-            <rect x="1450" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
-            <rect x="1650" y="895" width="8" height="65" rx="2" fill="#6B4226"/>
-            <rect x="1850" y="900" width="8" height="60" rx="2" fill="#6B4226"/>
-            <line x1="50" y1="915" x2="1870" y2="910" stroke="#6B4226" stroke-width="4"/>
-            <line x1="50" y1="935" x2="1870" y2="930" stroke="#6B4226" stroke-width="4"/>
+            <rect x="30" y="900" width="10" height="65" rx="3" fill="#5D4037"/>
+            <rect x="230" y="895" width="10" height="70" rx="3" fill="#5D4037"/>
+            <rect x="430" y="900" width="10" height="65" rx="3" fill="#5D4037"/>
+            <rect x="630" y="897" width="10" height="68" rx="3" fill="#5D4037"/>
+            <rect x="830" y="895" width="10" height="70" rx="3" fill="#5D4037"/>
+            <rect x="1030" y="900" width="10" height="65" rx="3" fill="#5D4037"/>
+            <rect x="1230" y="897" width="10" height="68" rx="3" fill="#5D4037"/>
+            <rect x="1430" y="900" width="10" height="65" rx="3" fill="#5D4037"/>
+            <rect x="1630" y="895" width="10" height="70" rx="3" fill="#5D4037"/>
+            <rect x="1830" y="900" width="10" height="65" rx="3" fill="#5D4037"/>
+            <line x1="30" y1="915" x2="1850" y2="910" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+            <line x1="30" y1="938" x2="1850" y2="933" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
           </g>
-          <!-- Fleurs -->
-          <circle cx="150" cy="870" r="3" fill="#F5C542"/>
-          <circle cx="420" cy="865" r="3" fill="#E8A0BF"/>
-          <circle cx="680" cy="860" r="2.5" fill="#fff"/>
-          <circle cx="780" cy="875" r="3" fill="#F5C542"/>
-          <circle cx="1150" cy="855" r="3" fill="#E8A0BF"/>
-          <circle cx="1350" cy="870" r="2.5" fill="#F5C542"/>
-          <circle cx="1600" cy="860" r="3" fill="#fff"/>
+          <!-- Fleurs des champs -->
+          <circle cx="120" cy="868" r="3.5" fill="#F5C542"/>
+          <circle cx="130" cy="872" r="2.5" fill="#F5C542" opacity="0.7"/>
+          <circle cx="380" cy="860" r="3" fill="#E8A0BF"/>
+          <circle cx="390" cy="856" r="2" fill="#E8A0BF" opacity="0.6"/>
+          <circle cx="560" cy="852" r="3" fill="#fff"/>
+          <circle cx="720" cy="858" r="3.5" fill="#F5C542"/>
+          <circle cx="880" cy="870" r="2.5" fill="#E8A0BF"/>
+          <circle cx="1080" cy="855" r="3" fill="#fff"/>
+          <circle cx="1200" cy="848" r="2.5" fill="#F5C542"/>
+          <circle cx="1450" cy="860" r="3" fill="#E8A0BF"/>
+          <circle cx="1550" cy="855" r="2" fill="#fff" opacity="0.8"/>
+          <circle cx="1780" cy="862" r="3" fill="#F5C542"/>
         </g>
       </svg>
     </div>
+    <div class="hero-overlay"></div>
     <div class="hero-content">
+      <div class="hero-badge">Depuis 1608</div>
       <h1>Les Fermes Laitieres<br>du Quebec</h1>
       <p class="subtitle">Depuis quatre siecles, nos productrices et producteurs nourrissent le Quebec avec passion, savoir-faire et une fierte qui se transmet de generation en generation.</p>
-      <a href="#histoire" class="cta-btn">Decouvrir nos fermes</a>
+      <div class="hero-cta-group">
+        <a href="#histoire" class="cta-btn">Decouvrir nos fermes</a>
+        <a href="#terroir" class="cta-btn-outline">Explorer les regions</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">4 800</div>
+          <div class="hero-stat-label">Fermes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">37%</div>
+          <div class="hero-stat-label">Production canadienne</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">418</div>
+          <div class="hero-stat-label">Ans d'histoire</div>
+        </div>
+      </div>
     </div>
+    <a href="#histoire" class="hero-scroll-indicator">
+      <span>Defiler</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
     <div class="wave-separator">
-      <svg viewBox="0 0 1920 100" preserveAspectRatio="none"><path d="M0,80 C480,20 960,100 1920,40 L1920,100 L0,100 Z" fill="var(--creme)"/></svg>
+      <svg viewBox="0 0 1920 120" preserveAspectRatio="none"><path d="M0,60 C320,100 640,20 960,70 C1280,120 1600,30 1920,80 L1920,120 L0,120 Z" fill="var(--creme)"/></svg>
     </div>
   </section>
 
